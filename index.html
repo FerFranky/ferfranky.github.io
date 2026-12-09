@@ -1,186 +1,2056 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portafolio de Fernando Olmos Lovera. Backend con Laravel, aplicaciones full stack y agentes de IA.">
-  <title>Fernando Olmos Lovera | Portafolio</title>
-  <style>
-    :root{color-scheme:dark;--paper:#101620;--ink:#e9eff7;--muted:#afbed0;--line:#364359;--accent:#b3ceff;--dark:#151e2f;--mono:"Cascadia Code",Consolas,monospace}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
-    a{color:var(--accent);text-underline-offset:.23em}
-    a:focus-visible{outline:3px solid #b43d60;outline-offset:5px}
-    a:hover{text-decoration-thickness:2px}
-    .wrap{width:min(1120px,calc(100% - 64px));margin-inline:auto}
-    header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:22px;border-bottom:1px solid var(--line)}
-    .brand{font:700 1rem/1.4 var(--mono);color:var(--ink);text-decoration:none}
-    .brand span{color:#ffc599}
-    nav{display:flex;gap:24px;flex-wrap:wrap}
-    nav a{font-weight:650;color:var(--ink);text-decoration:none}
-    nav a:hover{text-decoration:underline}
-    .hero{padding-block:clamp(42px,8vw,110px) clamp(44px,6vw,80px);display:grid;grid-template-columns:1.48fr 1fr;align-items:end;gap:clamp(24px,5vw,68px)}
-    h1,h2,h3,p{margin:0}
-    h1{font-size:clamp(2.9rem,7vw,6rem);line-height:.99;letter-spacing:-.065em;font-weight:800}
-    .role{margin-block:24px 7px;font-weight:750;font-size:clamp(1.1rem,2vw,1.35rem)}
-    .intro{color:var(--muted);max-width:55ch}
-    .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-    .button{display:inline-block;border:1px solid var(--accent);border-radius:8px;padding:9px 16px;text-decoration:none;font-weight:700}
-    .primary{background:var(--accent);color:#111a2a}
-    .button:hover{box-shadow:inset 0 0 0 1px currentColor}
-    .signature{background:var(--dark);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
-    .editor-tab{display:block;width:fit-content;background:var(--dark);border-right:1px solid var(--line);border-top:2px solid #ffc599;padding:9px 15px;color:var(--ink);font:600 .9rem/1.4 var(--mono)}
-    .editor-bar{background:#0d131e;border-bottom:1px solid var(--line)}
-    .signature pre{margin:0;padding:19px 15px 21px;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(.81rem,1.25vw,.95rem)/1.8 var(--mono)}
-    .signature .keyword{color:#d1b8ff}
-    .signature .string{color:#ffc599}
-    .signature .name{color:#9be6de}
-    .section{padding-block:32px 52px;border-top:1px solid var(--line)}
-    .section h2{font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.045em;line-height:1.1;margin-bottom:22px}
-    .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .card{padding:clamp(20px,3vw,31px);border:1px solid var(--line);border-radius:8px;background:var(--dark);display:flex;flex-direction:column;align-items:flex-start;gap:9px}
-    .card h3{font-size:1.52rem;letter-spacing:-.035em;line-height:1.15}
-    .card p{max-width:58ch}
-    .card a{margin-top:auto;font-weight:700}
-    .tag{font:600 .9rem/1.5 var(--mono);color:var(--muted)}
-    .radar{background:#182c38;border-top:3px solid #9be6de}
-    .orbi{background:#201f35;border-top:3px solid #d1b8ff}
-    .timeline{list-style:none;margin:0;padding:0 0 0 23px;border-left:1px solid var(--line)}
-    .job{position:relative;padding:0 0 28px}
-    .job:last-child{padding-bottom:0}
-    .job::before{content:"";position:absolute;left:-29px;top:8px;width:11px;height:11px;border:2px solid #a5bff0;border-radius:50%;background:var(--paper)}
-    .job:first-child::before{background:#9be6de;border-color:#9be6de}
-    .job-header{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:baseline}
-    .job h3{font-size:clamp(1.32rem,2.6vw,1.85rem);line-height:1.15;letter-spacing:-.03em}
-    .job-date{font:600 .87rem/1.45 var(--mono);color:var(--muted)}
-    .job-role{font-weight:700;color:#9be6de;margin-top:3px}
-    .job ul{margin:9px 0 0;padding-left:1.2rem;max-width:85ch;color:var(--muted)}
-    .job li+li{margin-top:5px}
-    footer{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-block:24px 44px;border-top:1px solid var(--line)}
-    .skip{position:absolute;left:12px;top:-100px;background:var(--dark);padding:8px}
-    .skip:focus{top:12px}
-    @media(max-width:760px){.wrap{width:calc(100% - 36px)}.hero{grid-template-columns:1fr;align-items:start}.signature{max-width:500px}}
-    @media(max-width:500px){header,footer{align-items:flex-start;flex-direction:column}nav{gap:14px}.projects,.job-header{grid-template-columns:1fr}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernando Olmos Lovera · AI Agents, Full Stack &amp; Software Architecture</title>
+<meta name="description" content="Fernando Olmos Lovera. AI Agents &amp; Automation, Senior Software Engineer, Full Stack &amp; Back-End (PHP/Laravel), Technical Lead. 7+ años construyendo plataformas SaaS multi-tenant, e-commerce de alta concurrencia y flujos AI-First.">
+<meta property="og:title" content="Fernando Olmos Lovera · AI Agents &amp; Senior Software Engineer">
+<meta property="og:description" content="Plataformas SaaS multi-tenant, e-commerce de alta concurrencia (3–4s → 600–800ms), aplicaciones móviles y flujos de ingeniería AI-First.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ferfranky.github.io/">
+<meta property="og:image" content="https://ferfranky.github.io/assets/fernando-retrato.jpg">
+<meta name="theme-color" content="#080d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080d12'/%3E%3Cpath d='M18 18h26M18 32h18M18 18v28' stroke='%232dd4bf' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='44' cy='42' r='6.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080d12;
+  --s1:#0e1620;
+  --s2:#141f2c;
+  --s3:#192736;
+  --line:#1f3042;
+  --line-hi:#2f4760;
+  --ink:#eef4fa;
+  --mute:#98a9bc;
+  --dim:#65788c;
+  --teal:#2dd4bf;
+  --teal-soft:#5eead4;
+  --cyan:#38bdf8;
+  --amber:#f59e0b;
+  --indigo:#818cf8;
+  --green:#34d399;
+  --disp:"Sora",system-ui,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.62 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    radial-gradient(880px 520px at 88% -8%,rgba(45,212,191,.16),transparent 62%),
+    radial-gradient(720px 480px at -10% 24%,rgba(56,189,248,.11),transparent 60%),
+    radial-gradient(560px 420px at 55% 78%,rgba(45,212,191,.06),transparent 62%),
+    linear-gradient(var(--line) 1px,transparent 1px) 0 0/44px 44px,
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/44px 44px;
+  -webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.3) 760px,transparent 1500px);
+  mask-image:linear-gradient(#000 0,rgba(0,0,0,.3) 760px,transparent 1500px);
+  opacity:.55;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.k{font:600 12px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--teal-soft)}
+.skip{position:absolute;left:-999px;top:10px;z-index:80;background:var(--s2);color:var(--ink);padding:8px 14px;border-radius:10px;border:1px solid var(--teal)}
+.skip:focus{left:12px}
+
+/* Navigation */
+#nav{
+  position:sticky;
+  top:0;
+  z-index:30;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  background:rgba(8,13,18,.78);
+  border-bottom:1px solid transparent;
+  transition:border-color .2s,background .2s;
+}
+#nav.scrolled{border-color:var(--line);background:rgba(8,13,18,.9)}
+#nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px var(--mono);letter-spacing:-.01em}
+.brand svg{width:26px;height:26px;flex:none}
+.nav-right{display:flex;align-items:center;gap:22px}
+.links{display:flex;gap:22px;align-items:center}
+.links a{font-size:14px;font-weight:500;color:var(--mute);transition:color .15s}
+.links a:hover{color:var(--ink)}
+.lang-toggle{
+  display:inline-flex;
+  align-items:center;
+  background:var(--s1);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:3px;
+  gap:2px;
+}
+.lang-toggle button{
+  border:0;
+  background:transparent;
+  color:var(--mute);
+  font:600 11.5px var(--mono);
+  padding:4px 10px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.lang-toggle button[aria-pressed="true"]{background:var(--teal);color:#041a18}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font:500 12px var(--mono);
+  padding:7px 13px;
+  border:1px solid rgba(45,212,191,.38);
+  border-radius:999px;
+  color:var(--teal-soft);
+  background:rgba(45,212,191,.08);
+  white-space:nowrap;
+}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(45,212,191,.65)}70%{box-shadow:0 0 0 8px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+
+/* Hero */
+.hero{
+  display:grid;
+  grid-template-columns:1.22fr .78fr;
+  gap:44px;
+  align-items:center;
+  padding:66px 0 54px;
+}
+.hero-roles{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:22px;
+}
+.hero-roles span{
+  font:500 11.5px var(--mono);
+  padding:5px 11px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:rgba(14,22,32,.82);
+  color:var(--mute);
+}
+.hero-roles span.primary-role{
+  border-color:rgba(45,212,191,.45);
+  background:rgba(45,212,191,.1);
+  color:var(--teal-soft);
+}
+.hero h1{
+  font:800 clamp(38px,5.2vw,66px)/1.03 var(--disp);
+  letter-spacing:-.035em;
+}
+.hl{
+  background:linear-gradient(95deg,var(--teal),var(--cyan) 65%,var(--indigo));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-name{
+  margin-top:16px;
+  font:600 15px var(--mono);
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.hero-name span{color:var(--dim);font-weight:400}
+.lead{
+  margin-top:18px;
+  font-size:17.5px;
+  color:var(--mute);
+  max-width:610px;
+}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font:600 14.5px var(--sans);
+  padding:13px 20px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:var(--s1);
+  color:var(--ink);
+  cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s,box-shadow .15s;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--line-hi);background:var(--s2)}
+.btn.pri{background:var(--teal);color:#041a18;border-color:var(--teal);box-shadow:0 10px 28px -10px rgba(45,212,191,.55)}
+.btn.pri:hover{background:#5eead4;border-color:#5eead4}
+
+/* Portrait Stage */
+.portrait-stage{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+}
+.portrait-orbit{
+  position:relative;
+  width:min(340px,100%);
+  aspect-ratio:1;
+  border-radius:50%;
+  padding:9px;
+  background:conic-gradient(from 135deg,rgba(45,212,191,.85),rgba(56,189,248,.45),rgba(31,48,66,.25) 55%,rgba(45,212,191,.85));
+  box-shadow:0 0 80px -15px rgba(45,212,191,.3),0 30px 60px -20px rgba(0,0,0,.75);
+}
+.portrait-inner{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  overflow:hidden;
+  background:#071216;
+  border:5px solid var(--bg);
+}
+.portrait-inner img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 20%;
+}
+.hero-badges{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  width:min(360px,100%);
+  margin-top:20px;
+}
+.hbadge{
+  background:rgba(14,22,32,.9);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:11px 14px;
+  backdrop-filter:blur(8px);
+}
+.hbadge b{display:block;font:700 14px var(--mono);color:var(--teal-soft)}
+.hbadge span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+
+/* Metrics & Marquee */
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  overflow:hidden;
+}
+.metric{background:var(--s1);padding:24px}
+.metric b{display:block;font:800 clamp(24px,2.5vw,32px)/1.12 var(--disp);letter-spacing:-.025em}
+.metric span{display:block;font-size:13.5px;color:var(--mute);margin-top:6px}
+.c-t{color:var(--teal-soft)}.c-c{color:var(--cyan)}.c-a{color:var(--amber)}.c-i{color:var(--indigo)}
+.marquee{
+  display:flex;
+  gap:32px;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:center;
+  padding:26px 0 6px;
+  color:var(--dim);
+  font:600 15.5px var(--disp);
+  letter-spacing:-.01em;
+}
+.marquee span{transition:color .2s}
+.marquee span:hover{color:var(--ink)}
+
+/* Sections */
+section{padding:88px 0 36px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.sh h2{font:800 clamp(28px,3.8vw,44px)/1.07 var(--disp);letter-spacing:-.03em;margin-top:10px}
+.sh p{color:var(--mute);max-width:470px;font-size:15.5px}
+
+/* Filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:-12px 0 28px}
+.filters button{
+  font:500 13px var(--mono);
+  color:var(--mute);
+  background:var(--s1);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:8px 15px;
+  cursor:pointer;
+  transition:all .15s;
+}
+.filters button:hover{color:var(--ink);border-color:var(--line-hi)}
+.filters button[aria-pressed="true"]{color:#041a18;background:var(--teal);border-color:var(--teal);font-weight:600}
+
+/* Bento Project Grid */
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{
+  position:relative;
+  grid-column:span 3;
+  display:flex;
+  flex-direction:column;
+  background:var(--s1);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  overflow:hidden;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.card.lg{grid-column:span 6;display:grid;grid-template-columns:1.22fr 1fr}
+.card.sm{grid-column:span 2}
+.card:hover{transform:translateY(-4px);border-color:var(--line-hi);box-shadow:0 26px 52px -22px rgba(0,0,0,.68)}
+.card.hide{display:none}
+.cover{
+  position:relative;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:#0a1119;
+  border-bottom:1px solid var(--line);
+}
+.card.lg .cover{aspect-ratio:auto;min-height:355px;border-bottom:0;border-right:1px solid var(--line)}
+.cover img,.cover svg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top center;
+  transition:transform .45s ease;
+}
+.card:hover .cover img,.card:hover .cover svg{transform:scale(1.035)}
+.tag{
+  position:absolute;
+  top:14px;
+  left:14px;
+  font:500 11px var(--mono);
+  padding:5px 10px;
+  border-radius:8px;
+  background:rgba(8,13,18,.84);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(45,212,191,.28);
+  color:#d9e5f0;
+}
+.body{padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card.lg .body{padding:34px;justify-content:center}
+.body .meta{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--dim)}
+.body h3{font:700 22px/1.18 var(--disp);letter-spacing:-.02em}
+.card.lg .body h3{font-size:30px}
+.body p{color:var(--mute);font-size:14.8px}
+.stat{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.stat b{font:700 24px var(--disp);letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.chip{font:11.5px var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:rgba(8,13,18,.4)}
+.card-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.more{
+  align-self:flex-start;
+  background:none;
+  border:0;
+  font:600 13px var(--mono);
+  color:var(--teal-soft);
+  cursor:pointer;
+  padding:0;
+}
+.more::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.card:hover .more{text-decoration:underline}
+.ext-link{
+  position:relative;
+  z-index:2;
+  font:500 12px var(--mono);
+  color:var(--cyan);
+  padding:4px 9px;
+  border-radius:8px;
+  border:1px solid rgba(56,189,248,.3);
+  background:rgba(56,189,248,.07);
+}
+.ext-link:hover{background:rgba(56,189,248,.16)}
+
+/* Studio Video Gallery */
+.studio{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.shot{
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--s2);
+  aspect-ratio:16/9;
+  cursor:zoom-in;
+}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.shot:hover img{transform:scale(1.06)}
+.shot figcaption{
+  position:absolute;
+  left:10px;
+  top:10px;
+  width:fit-content;
+  font:500 11px var(--mono);
+  padding:4px 9px;
+  border-radius:7px;
+  background:rgba(8,13,18,.84);
+  backdrop-filter:blur(6px);
+  border:1px solid var(--line);
+  color:#e2ebf4;
+}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.fact{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.fact b{display:block;font:700 21px var(--disp)}
+.fact span{display:block;font-size:13.5px;color:var(--mute);margin-top:4px}
+
+/* AI Workflow Section */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rule{
+  position:relative;
+  background:var(--s1);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:24px 20px;
+  overflow:hidden;
+}
+.rule::after{
+  content:"";
+  position:absolute;
+  top:-18px;
+  right:-18px;
+  width:56px;
+  height:56px;
+  transform:rotate(45deg);
+  background:var(--acc,var(--teal));
+  opacity:.2;
+}
+.rule .n{font:600 12px var(--mono);color:var(--dim)}
+.rule h3{font:700 17.5px/1.25 var(--disp);margin:10px 0 8px;letter-spacing:-.01em}
+.rule p{font-size:14px;color:var(--mute)}
+.pipe{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin-top:18px;
+  padding:18px 20px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:rgba(14,22,32,.72);
+}
+.pipe span{
+  font:500 12.5px var(--mono);
+  padding:7px 12px;
+  border-radius:9px;
+  background:var(--s2);
+  border:1px solid var(--line);
+  color:#d2dde8;
+}
+.pipe span.ok{color:var(--teal-soft);border-color:rgba(45,212,191,.45);background:rgba(45,212,191,.09)}
+.pipe i{color:var(--dim);font-style:normal}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.extra{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px;
+  background:linear-gradient(135deg,rgba(45,212,191,.07),transparent 62%),var(--s1);
+}
+.extra h3{font:700 16px var(--disp);margin-bottom:7px}
+.extra p{font-size:14.2px;color:var(--mute)}
+
+/* Career Route & Education */
+.route{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:18px;
+  padding-top:8px;
+}
+.route::before{
+  content:"";
+  position:absolute;
+  left:8px;
+  right:8px;
+  top:15px;
+  height:2px;
+  background:linear-gradient(90deg,var(--line),var(--cyan) 55%,var(--teal));
+}
+.stop{position:relative;padding-top:34px}
+.stop::before{
+  content:"";
+  position:absolute;
+  top:8px;
+  left:2px;
+  width:14px;
+  height:14px;
+  transform:rotate(45deg);
+  border:2px solid var(--cyan);
+  background:var(--bg);
+}
+.stop.now::before{
+  background:var(--teal);
+  border-color:var(--teal);
+  box-shadow:0 0 0 6px rgba(45,212,191,.18);
+}
+.stop .y{font:500 11.5px var(--mono);color:var(--dim)}
+.stop h3{font:700 16px/1.25 var(--disp);margin:5px 0 4px}
+.stop .role-sm{font:600 12.5px var(--mono);color:var(--teal-soft);margin-bottom:6px;display:block}
+.stop p{font-size:13.8px;color:var(--mute)}
+
+/* Publication & Education Grid */
+.acad-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:34px}
+.acad-card{
+  background:var(--s1);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:24px;
+}
+.acad-card.pub{
+  border-color:rgba(45,212,191,.36);
+  background:linear-gradient(135deg,rgba(45,212,191,.09),rgba(56,189,248,.04) 55%,var(--s1));
+}
+.acad-card h3{font:700 19px/1.25 var(--disp);margin:8px 0 8px}
+.acad-card p{font-size:14.5px;color:var(--mute)}
+.edu-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.edu-pills span,.edu-pills a{
+  font:500 12px var(--mono);
+  color:#cbd7e3;
+  border:1px solid var(--line);
+  background:rgba(8,13,18,.5);
+  border-radius:999px;
+  padding:6px 12px;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.edu-pills a{
+  border-color:rgba(45,212,191,.36);
+  color:var(--teal-soft);
+  background:rgba(45,212,191,.07);
+}
+.edu-pills a:hover{
+  border-color:var(--teal);
+  background:rgba(45,212,191,.16);
+  color:#fff;
+}
+
+/* Tech Stack Matrix */
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.stack-box{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stack-box h4{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--teal-soft);margin-bottom:10px}
+.stack-box .chips{margin-top:0;padding-top:0}
+
+/* Contact */
+.contact{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:40px;
+  align-items:center;
+  padding:48px;
+  border:1px solid var(--line);
+  border-radius:26px;
+  background:
+    radial-gradient(620px 320px at 95% 0,rgba(45,212,191,.16),transparent 62%),
+    radial-gradient(520px 300px at 0 100%,rgba(56,189,248,.12),transparent 62%),
+    var(--s1);
+}
+.contact h2{font:800 clamp(28px,3.8vw,44px)/1.08 var(--disp);letter-spacing:-.03em;margin-top:10px}
+.contact p{color:var(--mute);margin-top:14px;max-width:500px}
+.rows{display:grid;gap:11px}
+.row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:15px 18px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:rgba(8,13,18,.65);
+  transition:border-color .15s,transform .15s;
+}
+.row:hover{border-color:var(--teal);transform:translateX(3px)}
+.row small{display:block;font:500 11px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
+.row span{font-size:15px;font-weight:500;word-break:break-word}
+.row em{font-style:normal;color:var(--teal-soft);font:600 13px var(--mono)}
+.copy-btn{
+  border:1px solid rgba(45,212,191,.35);
+  background:rgba(45,212,191,.1);
+  color:var(--teal-soft);
+  border-radius:8px;
+  padding:6px 10px;
+  font:600 11.5px var(--mono);
+  cursor:pointer;
+}
+.copy-btn:hover{background:rgba(45,212,191,.2)}
+
+footer{padding:42px 0 54px;color:var(--dim);font:13px var(--mono)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Dialogs & Lightbox */
+dialog{
+  margin:auto;
+  width:min(880px,calc(100% - 32px));
+  max-height:calc(100% - 48px);
+  background:var(--s1);
+  color:var(--ink);
+  border:1px solid var(--line-hi);
+  border-radius:22px;
+  padding:0;
+  overflow:auto;
+}
+dialog::backdrop{background:rgba(4,7,11,.8);backdrop-filter:blur(5px)}
+dialog[open]{animation:modalIn .22s ease-out}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.dh{position:relative}
+.dh .x{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid var(--line-hi);
+  background:rgba(8,13,18,.88);
+  color:var(--ink);
+  cursor:pointer;
+  font-size:18px;
+  line-height:1;
+  z-index:5;
+}
+.dh .x:hover{border-color:var(--teal);color:var(--teal-soft)}
+.dshots{display:grid;gap:12px;padding:18px 18px 0}
+.dshots.one{grid-template-columns:1fr}
+.dshots.two{grid-template-columns:1.15fr 1fr}
+.dshots.three{grid-template-columns:1fr 1fr}
+.dshots.three .shot-wrap:first-child{grid-column:span 2}
+.shot-wrap{
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:#091018;
+  cursor:zoom-in;
+}
+.shot-wrap img{width:100%;max-height:360px;object-fit:cover;object-position:top}
+.db{padding:28px 32px 34px}
+.db h3{font:800 28px/1.15 var(--disp);letter-spacing:-.02em;margin:6px 0 10px}
+.db .chips{margin:0 0 18px;padding:0}
+.case-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.case-box{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.case-box h4{font:600 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--teal-soft);margin-bottom:7px}
+.case-box p{font-size:14px;color:var(--mute)}
+.db h4.subh{font:600 12.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--cyan);margin:20px 0 10px}
+.db ul{list-style:none;display:grid;gap:9px;margin:8px 0 18px}
+.db li{padding-left:20px;position:relative;color:#c7d4e2;font-size:15px}
+.db li b{color:var(--ink)}
+.db li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;transform:rotate(45deg);background:var(--teal)}
+.modal-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.note{font:12.5px var(--mono);color:var(--dim)}
+.lb{width:min(1180px,calc(100% - 32px));background:#05080c}
+.lb img{width:100%;max-height:80vh;object-fit:contain;background:#05080c}
+.lb p{padding:14px 20px;color:var(--mute);font:13.5px var(--mono);border-top:1px solid var(--line)}
+
+/* Safe reveal animation (never gets stuck hidden) */
+.reveal{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+.js .reveal.pending{opacity:0;transform:translateY(16px)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal.pending{opacity:1;transform:none}
+}
+@media(max-width:980px){
+  .links{display:none}
+  .hero{grid-template-columns:1fr;padding:42px 0 36px;gap:34px}
+  .portrait-stage{order:-1}
+  .portrait-orbit{width:min(250px,70vw)}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .card,.card.sm{grid-column:span 6}
+  .card.lg{grid-template-columns:1fr}
+  .card.lg .cover{min-height:240px;border-right:0;border-bottom:1px solid var(--line)}
+  .studio,.facts,.how,.stack-grid{grid-template-columns:repeat(2,1fr)}
+  .extras,.acad-grid,.contact,.case-cols,.dshots.two,.dshots.three{grid-template-columns:1fr}
+  .dshots.three .shot-wrap:first-child{grid-column:auto}
+  .route{grid-template-columns:1fr;gap:8px;padding-left:28px}
+  .route::before{left:8px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:linear-gradient(var(--line),var(--cyan),var(--teal))}
+  .stop{padding:0 0 18px}
+  .stop::before{left:-27px;top:4px}
+  .contact{padding:32px 24px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 18px}
+  .studio,.facts,.how,.stack-grid,.hero-badges{grid-template-columns:1fr}
+  .pill{display:none}
+  .db{padding:22px}
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="wrap">
-    <a class="brand" href="#contenido"><span aria-hidden="true">~/</span>FerFranky</a>
-    <nav aria-label="Navegación principal">
-      <a href="#proyectos">Proyectos</a>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-  </header>
-  <main id="contenido" class="wrap">
-    <section class="hero" aria-labelledby="nombre">
-      <div>
-        <h1 id="nombre">Fernando<br>Olmos Lovera</h1>
-        <p class="role">Ingeniería de software, backend y agentes de IA</p>
-        <p class="intro">Siete años construyendo aplicaciones web, APIs y servicios. Trabajo con Laravel y desarrollo agentes para automatizar tareas de software y flujos de producto.</p>
-        <div class="links">
-          <a class="button primary" href="#proyectos">Ver proyectos</a>
-          <a class="button" href="https://github.com/FerFranky">GitHub</a>
+<a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+<nav id="nav" aria-label="Navegación principal">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Fernando Olmos Lovera">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#101b27" stroke="#22364c" stroke-width="2"/>
+        <path d="M18 18h26M18 32h18M18 18v28" stroke="#2dd4bf" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="44" cy="42" r="6.5" fill="#38bdf8"/>
+      </svg>
+      <span>ferfranky</span>
+    </a>
+    <div class="nav-right">
+      <div class="links">
+        <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
+        <a href="#estudio" data-i18n="nav_studio">Estudio IA</a>
+        <a href="#como" data-i18n="nav_how">Cómo trabajo</a>
+        <a href="#trayectoria" data-i18n="nav_career">Trayectoria</a>
+        <a href="#contacto" data-i18n="nav_contact">Contacto</a>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="pill" href="#contacto"><i></i><span data-i18n="nav_avail">Disponible · Remoto e híbrido</span></a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <!-- HERO -->
+  <header class="wrap hero" id="top">
+    <div>
+      <div class="hero-roles" aria-label="Perfiles y especialidades">
+        <span class="primary-role">AI Agents &amp; Automation</span>
+        <span>Senior Software Engineer</span>
+        <span>Full Stack &amp; Back-End (PHP / Laravel)</span>
+        <span>Technical Lead</span>
+        <span>Software Architecture</span>
+      </div>
+
+      <h1 data-i18n-html="hero_title">Construyo plataformas escalables con <span class="hl">agentes de IA</span> y cultura de pruebas.</h1>
+
+      <p class="hero-name">
+        Fernando Olmos Lovera
+        <span data-i18n="hero_loc">· Estado de México · Remoto e híbrido</span>
+      </p>
+
+      <p class="lead" data-i18n-html="hero_lead">
+        <b>Más de 7 años</b> diseñando plataformas web, microservicios y sistemas <b>SaaS multi-tenant</b>. En EnviaFlores.com impulsé la migración a <b>Laravel + FrankenPHP + Octane</b>, reduciendo procesos clave de <b>3–4 s a 600–800 ms</b>, y promoví la cultura de <b>testing</b> y flujos <b>AI-First</b> con agentes.
+      </p>
+
+      <div class="cta">
+        <a class="btn pri" href="#proyectos" data-i18n="cta_work">Ver proyectos ↓</a>
+        <a class="btn" href="mailto:fol9602@gmail.com" data-i18n="cta_email">Escríbeme</a>
+        <a class="btn" href="https://github.com/FerFranky" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/fernando-olmos-lovera-09547b183/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+
+    <div class="portrait-stage">
+      <div class="portrait-orbit">
+        <div class="portrait-inner">
+          <img src="assets/fernando-retrato.jpg" alt="Retrato de Fernando Olmos Lovera" width="340" height="340">
         </div>
       </div>
-      <aside class="signature" aria-label="Tecnologías que uso">
-        <div class="editor-bar"><span class="editor-tab">stack.ts</span></div>
-        <pre><code><span class="keyword">const</span> <span class="name">stack</span> = {
-  backend: [<span class="string">'Laravel', 'Kafka', 'Redis'</span>],
-  frontend: [<span class="string">'Vue.js', 'React'</span>],
-  agents: [<span class="string">'Groq', 'Claude', 'Codex'</span>],
-  testing: [<span class="string">'TDD', 'Playwright', 'Locust'</span>],
-  monitoring: [<span class="string">'Sentry', 'Grafana'</span>],
-};</code></pre>
-      </aside>
-    </section>
-    <section id="proyectos" class="section" aria-labelledby="titulo-proyectos">
-      <h2 id="titulo-proyectos">Proyectos destacados</h2>
-      <div class="projects">
-        <article class="card radar">
-          <p class="tag">En producción</p>
-          <h3>Radar Mazahua</h3>
-          <p>Plataforma de noticias regionales. Recopila fuentes RSS, usa Groq para redactar notas y automatiza la publicación con el agente Muse.</p>
-          <a href="https://radarmazahua.com/">Visitar Radar Mazahua</a>
+      <div class="hero-badges">
+        <div class="hbadge">
+          <b>3–4 s → 600 ms</b>
+          <span data-i18n="hb_perf">Optimización MySQL, Redis y Kafka</span>
+        </div>
+        <div class="hbadge">
+          <b>~90 % ISP SaaS</b>
+          <span data-i18n="hb_isp">De definición a operación multi-tenant</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- METRICS + COMPANIES -->
+  <div class="wrap">
+    <div class="metrics reveal">
+      <div class="metric"><b class="c-t">7+</b><span data-i18n="m1">años construyendo software en producción</span></div>
+      <div class="metric"><b class="c-c">3–4 s → 600–800 ms</b><span data-i18n="m2">optimización de procesos clave en EnviaFlores</span></div>
+      <div class="metric"><b class="c-a">~90 %</b><span data-i18n="m3">implementación end-to-end de la plataforma ISP</span></div>
+      <div class="metric"><b class="c-i">3 devs</b><span data-i18n="m4">equipo liderado en Panamotors Trucks</span></div>
+    </div>
+    <div class="marquee" aria-label="Empresas y organizaciones">
+      <span>EnviaFlores.com</span>
+      <span>Afirma Solutions</span>
+      <span>Panamotors Trucks</span>
+      <span>Kasu</span>
+      <span>CodeWave Innovations</span>
+    </div>
+  </div>
+
+  <!-- 01 · PROYECTOS -->
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="sh reveal">
+        <div>
+          <span class="k" data-i18n="s1_k">01 · Trabajo seleccionado</span>
+          <h2 data-i18n="s1_h">Plataformas, productos y arquitectura real</h2>
+        </div>
+        <p data-i18n="s1_p">Capturas reales de entornos locales demo, sitios en producción y casos de estudio. Abre cualquier tarjeta para ver el reto, mi aporte y las pruebas.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar proyectos">
+        <button type="button" data-f="all" aria-pressed="true" data-i18n="f_all">Todo</button>
+        <button type="button" data-f="saas" aria-pressed="false" data-i18n="f_saas">SaaS &amp; Enterprise</button>
+        <button type="button" data-f="ai" aria-pressed="false" data-i18n="f_ai">IA &amp; Agentes</button>
+        <button type="button" data-f="mobile" aria-pressed="false" data-i18n="f_mobile">Móvil &amp; Juegos</button>
+      </div>
+
+      <div class="grid">
+        <!-- FEATURED LG: ISP -->
+        <article class="card lg reveal" data-cat="saas ai">
+          <div class="cover">
+            <img src="assets/isp-dashboard.jpg" alt="ISP multi-tenant: panel operativo con datos sintéticos" loading="lazy">
+            <span class="tag" data-i18n="tag_isp">Captura real (demo sintética) · Beta · Privado</span>
+          </div>
+          <div class="body">
+            <span class="meta">CodeWave Innovations · SaaS Multi-tenant · 2026</span>
+            <h3 data-i18n="p_isp_t">ISP multi-tenant · Plataforma operativa y comercial</h3>
+            <p data-i18n="p_isp_d">Implementé cerca del 90 % de la plataforma: arquitectura multi-tenant con base de datos aislada por ISP, ficha 360 de abonados, contratos, facturación, mini POS, soporte, Copilot IA con límites de tokens, Playwright E2E y despliegue con Cloudflare.</p>
+            <div class="stat">
+              <b class="c-t">~90 %</b>
+              <span data-i18n="p_isp_s">de la definición inicial hasta la operación con tenants y Cloudflare</span>
+            </div>
+            <div class="chips">
+              <span class="chip">Laravel 13</span><span class="chip">Vue 3 + Inertia</span><span class="chip">Spatie Multitenancy</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Cloudflare</span><span class="chip">Playwright</span>
+            </div>
+            <div class="card-actions">
+              <button class="more" type="button" data-open="m-isp" data-i18n="view_case">Ver caso completo →</button>
+            </div>
+          </div>
         </article>
-        <article class="card orbi">
-          <p class="tag">En desarrollo</p>
-          <h3>Orbi CV</h3>
-          <p>Agente conversacional que recopila la experiencia del usuario y genera un CV adaptado con Groq.</p>
-          <a href="https://cv.orbi-space.com/">Ver Orbi CV</a>
+
+        <!-- ENVIAFLORES -->
+        <article class="card reveal" data-cat="saas ai">
+          <div class="cover">
+            <img src="assets/cover-enviaflores.svg" alt="Optimización en EnviaFlores: de 3-4 segundos a 600-800 milisegundos" loading="lazy">
+            <span class="tag" data-i18n="tag_ef">Caso empresarial · 14 de febrero</span>
+          </div>
+          <div class="body">
+            <span class="meta">EnviaFlores.com · Jul 2024 – Nov 2026</span>
+            <h3 data-i18n="p_ef_t">E-commerce de alta concurrencia, Kafka y cultura AI-First</h3>
+            <p data-i18n="p_ef_d">Migración de reglas del carrito y backend de ventas de CakePHP a Laravel + FrankenPHP + Octane. Optimización MySQL/Redis/Kafka, cultura de testing (TDD y Locust) y decisiones arquitectónicas clave rumbo al 14 de febrero.</p>
+            <div class="stat">
+              <b class="c-c">3–4 s → 600–800 ms</b>
+              <span data-i18n="p_ef_s">reducción en procesos críticos con MySQL, Redis y Kafka</span>
+            </div>
+            <div class="chips">
+              <span class="chip">Laravel</span><span class="chip">FrankenPHP</span><span class="chip">Kafka</span><span class="chip">Redis</span><span class="chip">Locust</span><span class="chip">TDD</span>
+            </div>
+            <div class="card-actions">
+              <button class="more" type="button" data-open="m-ef" data-i18n="view_case">Ver caso completo →</button>
+            </div>
+          </div>
         </article>
-        <article class="card">
-          <p class="tag">Android · Publicada en Google Play</p>
-          <h3>GeoTraceX</h3>
-          <p>App para medir terrenos con el GPS del celular. Permite registrar puntos, consultar sus coordenadas y ver el área y el perímetro del terreno en tiempo real.</p>
-          <a href="https://play.google.com/store/apps/details?id=com.ferfrankydev.geotracex">Ver GeoTraceX en Google Play</a>
+
+        <!-- POS MULTI-TENANT -->
+        <article class="card reveal" data-cat="saas mobile">
+          <div class="cover">
+            <img src="assets/cover-pos.svg" alt="POS multi-tenant y base de aplicación móvil React Native" loading="lazy">
+            <span class="tag" data-i18n="tag_pos">Producto en equipo · Privado</span>
+          </div>
+          <div class="body">
+            <span class="meta">CodeWave Innovations · Multi-tenant + Mobile</span>
+            <h3 data-i18n="p_pos_t">POS multi-tenant y base móvil en React Native</h3>
+            <p data-i18n="p_pos_d">Participé en el proceso de ingeniería y aporté a la implementación multi-tenant de la plataforma de punto de venta, además de desarrollar la base de su aplicación móvil con React Native y Expo.</p>
+            <div class="stat">
+              <b class="c-t">Multi-tenant + RN</b>
+              <span data-i18n="p_pos_s">aislamiento por comercio y arquitectura base móvil</span>
+            </div>
+            <div class="chips">
+              <span class="chip">Laravel</span><span class="chip">PostgreSQL</span><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Docker</span>
+            </div>
+            <div class="card-actions">
+              <button class="more" type="button" data-open="m-pos" data-i18n="view_case">Ver caso completo →</button>
+            </div>
+          </div>
         </article>
-        <article class="card">
-          <h3>Foodball Go</h3>
-          <p>Videojuego desarrollado con asistencia de agentes de IA. Su sitio presenta el juego y sus mecánicas.</p>
-          <a href="https://ferfranky.github.io/foodball-go-site/">Visitar el sitio de Foodball Go</a>
+
+        <!-- RADAR MAZAHUA -->
+        <article class="card reveal" data-cat="ai saas">
+          <div class="cover">
+            <img src="assets/radar-mazahua.jpg" alt="Radar Mazahua: plataforma regional de noticias en producción" loading="lazy">
+            <span class="tag" data-i18n="tag_prod">Captura real · En producción</span>
+          </div>
+          <div class="body">
+            <span class="meta">Producto propio · Laravel + Groq + Muse</span>
+            <h3>Radar Mazahua</h3>
+            <p data-i18n="p_radar_d">Plataforma de noticias regionales en producción sobre un monolito modular en Laravel. Ingiere fuentes RSS, redacta notas asistidas con Groq y automatiza la publicación mediante el agente Muse.</p>
+            <div class="chips">
+              <span class="chip">Laravel</span><span class="chip">Groq</span><span class="chip">Muse</span><span class="chip">RSS</span><span class="chip">Docker</span>
+            </div>
+            <div class="card-actions">
+              <button class="more" type="button" data-open="m-radar" data-i18n="view_case">Ver caso completo →</button>
+              <a class="ext-link" href="https://radarmazahua.com/" target="_blank" rel="noopener">radarmazahua.com ↗</a>
+            </div>
+          </div>
         </article>
-        <article class="card">
-          <h3>Clean Architecture Example</h3>
-          <p>Ejemplo público en Laravel que muestra cómo organizar casos de uso, repositorios e inyección de dependencias.</p>
-          <a href="https://github.com/FerFranky/clean-architecture-example">Ver el código en GitHub</a>
+
+        <!-- ORBI CV -->
+        <article class="card reveal" data-cat="ai saas">
+          <div class="cover">
+            <img src="assets/orbi-cv.jpg" alt="Orbi CV: agente conversacional para CVs optimizados ATS" loading="lazy">
+            <span class="tag" data-i18n="tag_beta">Captura real · En beta</span>
+          </div>
+          <div class="body">
+            <span class="meta">Micro-SaaS · PHP 8.3 Hexagonal · Beta</span>
+            <h3>Orbi CV</h3>
+            <p data-i18n="p_orbicv_d">Agente conversacional con Groq que recopila la trayectoria del usuario por WhatsApp y Telegram (texto o notas de voz) y genera un CV adaptado a filtros ATS. Arquitectura hexagonal estricta y pagos con Mercado Pago.</p>
+            <div class="chips">
+              <span class="chip">PHP 8.3</span><span class="chip">Hexagonal</span><span class="chip">Groq</span><span class="chip">WhatsApp / Telegram</span><span class="chip">Mercado Pago</span>
+            </div>
+            <div class="card-actions">
+              <button class="more" type="button" data-open="m-orbicv" data-i18n="view_case">Ver caso completo →</button>
+              <a class="ext-link" href="https://cv.orbi-space.com/" target="_blank" rel="noopener">cv.orbi-space.com ↗</a>
+            </div>
+          </div>
         </article>
-        <article class="card">
-          <p class="tag">Proyecto privado</p>
-          <h3>Orbi Code Agents</h3>
-          <p>CLI para estandarizar el análisis, la implementación y la validación de incidencias de GitHub con agentes especializados.</p>
+
+        <!-- AURORA TRADING MOBILE -->
+        <article class="card sm reveal" data-cat="mobile">
+          <div class="cover">
+            <img src="assets/cover-aurora-mobile.svg" alt="Aurora Trading Mobile en React Native y TypeScript" loading="lazy">
+            <span class="tag" data-i18n="tag_dev">App móvil · En desarrollo</span>
+          </div>
+          <div class="body">
+            <span class="meta">Mobile · React Native 0.88 + TypeScript</span>
+            <h3>Aurora Trading Mobile</h3>
+            <p data-i18n="p_aurora_d">Desarrollo de la aplicación móvil en React Native / Expo: pantallas de mercados, gráficos en WebView, watchlist con FlashList, alertas de precio y acceso biométrico.</p>
+            <div class="chips">
+              <span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">TypeScript</span>
+            </div>
+            <div class="card-actions">
+              <button class="more" type="button" data-open="m-aurora" data-i18n="view_case">Ver caso completo →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- FOODBALL GO -->
+        <article class="card sm reveal" data-cat="mobile ai">
+          <div class="cover">
+            <img src="assets/foodball-site.jpg" alt="Foodball Go: videojuego arcade publicado en Google Play" loading="lazy">
+            <span class="tag" data-i18n="tag_gplay_up">Captura real · Google Play</span>
+          </div>
+          <div class="body">
+            <span class="meta">Godot 4 · Google Play · Activo</span>
+            <h3>Foodball Go</h3>
+            <p data-i18n="p_foodball_d">Videojuego arcade de fútbol desarrollado con asistencia de agentes de IA en Godot 4. Publicado en Google Play y recibiendo actualizaciones continuas.</p>
+            <div class="chips">
+              <span class="chip">Godot 4</span><span class="chip">GDScript</span><span class="chip">Google Play</span>
+            </div>
+            <div class="card-actions">
+              <button class="more" type="button" data-open="m-foodball" data-i18n="view_case">Ver caso completo →</button>
+              <a class="ext-link" href="https://ferfranky.github.io/foodball-go-site/" target="_blank" rel="noopener">Sitio ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- GEOTRACEX -->
+        <article class="card sm reveal" data-cat="mobile">
+          <div class="cover">
+            <img src="assets/geotracex-feature.png" alt="GeoTraceX: app Android GPS para medir áreas y perímetros" loading="lazy">
+            <span class="tag" data-i18n="tag_gplay">Google Play · Android</span>
+          </div>
+          <div class="body">
+            <span class="meta">Android · React Native + GPS</span>
+            <h3>GeoTraceX</h3>
+            <p data-i18n="p_geo_d">App publicada en Google Play para medir terrenos en campo con GPS: captura puntos, dibuja el plano interactivo y calcula área y perímetro en tiempo real.</p>
+            <div class="chips">
+              <span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">GPS</span>
+            </div>
+            <div class="card-actions">
+              <button class="more" type="button" data-open="m-geo" data-i18n="view_case">Ver caso completo →</button>
+              <a class="ext-link" href="https://play.google.com/store/apps/details?id=com.ferfrankydev.geotracex" target="_blank" rel="noopener">Google Play ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ORBI CODE AGENTS -->
+        <article class="card reveal" data-cat="ai">
+          <div class="cover">
+            <img src="assets/cover-orbi-agents.svg" alt="Orbi Code Agents: CLI en tres etapas para incidencias de GitHub" loading="lazy">
+            <span class="tag" data-i18n="tag_priv">Herramienta propia · Privado</span>
+          </div>
+          <div class="body">
+            <span class="meta">Orquestador CLI · Node.js + GitHub CLI</span>
+            <h3>Orbi Code Agents</h3>
+            <p data-i18n="p_orbiag_d">CLI reutilizable para resolver issues de GitHub en tres etapas desacopladas: Canonizador → Implementador (Codex) → Validador independiente (Antigravity/Gemini), usando entornos aislados y evidencia verificable.</p>
+            <div class="chips">
+              <span class="chip">Node.js</span><span class="chip">Codex</span><span class="chip">Antigravity</span><span class="chip">GitHub CLI</span>
+            </div>
+            <div class="card-actions">
+              <button class="more" type="button" data-open="m-orbiag" data-i18n="view_case">Ver caso completo →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CLEAN ARCHITECTURE EXAMPLE -->
+        <article class="card reveal" data-cat="saas">
+          <div class="cover">
+            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="640" height="400" fill="#091018"/>
+              <g stroke="#1b2b3b" stroke-width="1"><path d="M0 100H640M0 200H640M0 300H640"/></g>
+              <g transform="translate(320,200)" font-family="'JetBrains Mono',monospace" text-anchor="middle">
+                <circle r="158" fill="#0f1b28" stroke="#2dd4bf" stroke-opacity=".35" stroke-width="2"/>
+                <circle r="112" fill="#122130" stroke="#38bdf8" stroke-opacity=".45" stroke-width="2"/>
+                <circle r="66" fill="#162b38" stroke="#2dd4bf" stroke-width="2.2"/>
+                <text y="-128" font-size="12" fill="#94a3b8">Infrastructure · Eloquent / HTTP</text>
+                <text y="-82" font-size="12" fill="#7dd3fc">Application · Use Cases &amp; Ports</text>
+                <text y="5" font-size="14" font-weight="700" fill="#5eead4">Domain</text>
+                <text y="138" font-size="11.5" fill="#64748b">Inyección de dependencias · Interfaces</text>
+              </g>
+            </svg>
+            <span class="tag" data-i18n="tag_pub">Repositorio público · Laravel</span>
+          </div>
+          <div class="body">
+            <span class="meta">Open Source · PHP / Laravel</span>
+            <h3>Clean Architecture Example</h3>
+            <p data-i18n="p_clean_d">Repositorio público en Laravel que ejemplifica la separación por capas con casos de uso, interfaces, repositorios e inyección de dependencias para mantener lógica de dominio desacoplada y testeable.</p>
+            <div class="chips">
+              <span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">SOLID</span><span class="chip">Clean Architecture</span>
+            </div>
+            <div class="card-actions">
+              <a class="ext-link" href="https://github.com/FerFranky/clean-architecture-example" target="_blank" rel="noopener" data-i18n="view_gh">Ver código en GitHub ↗</a>
+            </div>
+          </div>
         </article>
       </div>
-    </section>
-    <section id="experiencia" class="section" aria-labelledby="titulo-experiencia">
-      <h2 id="titulo-experiencia">Experiencia laboral</h2>
-      <ol class="timeline">
-        <li class="job">
-          <div class="job-header"><h3>EnviaFlores</h3><p class="job-date">Jul 2024 – Nov 2026</p></div>
-          <p class="job-role">Desarrollador Full Stack</p>
-          <ul>
-            <li>Migré reglas del carrito de CakePHP a Laravel con FrankenPHP y Octane. El carrito validaba la disponibilidad de productos por ciudad.</li>
-            <li>Impulsé comandos asíncronos con Kafka para tareas de archivos y eventos de Meta Pixel. Optimicé consultas MySQL, trabajé con caché en Redis y mantuve eventos de CleverTap.</li>
-            <li>Promoví TDD y pruebas unitarias y de funcionalidad. Trabajé con Groq, Codex y Claude para estructurar incidencias, implementar cambios y preparar pruebas de humo HTTP. Mantuve escenarios de carga en Locust y usé Sentry y Grafana para diagnosticar errores.</li>
-          </ul>
-        </li>
-        <li class="job">
-          <div class="job-header"><h3>Afirma Solutions</h3><p class="job-date">Sep 2023 – Sep 2024</p></div>
-          <p class="job-role">Desarrollador Full Stack</p>
-          <ul>
-            <li>Lideré el desarrollo backend de una plataforma de cursos desde el levantamiento de requisitos hasta la implementación de microservicios en PHP y Laravel.</li>
-            <li>Integré Zoom para las sesiones de los cursos y trabajé con MySQL, PostgreSQL, Keycloak y Docker.</li>
-          </ul>
-        </li>
-        <li class="job">
-          <div class="job-header"><h3>Panamotors Trucks</h3><p class="job-date">Feb 2021 – Sep 2023</p></div>
-          <p class="job-role">Líder técnico</p>
-          <ul>
-            <li>Lideré un equipo de tres desarrolladores, definí la arquitectura, revisé código y participé en el diseño e implementación del frontend del ERP automotriz en React.</li>
-            <li>En el proyecto externo Incognitrade desarrollé un panel en Vue.js para clases, grupos, evaluaciones, cobros, comisiones, cupones y reportes de ventas. También trabajé en la app para Android con React Native.</li>
-            <li>Integré Conekta, Stripe, Mercado Pago y PayPal.</li>
-          </ul>
-        </li>
-        <li class="job">
-          <div class="job-header"><h3>Kasu</h3><p class="job-date">May 2020 – Abr 2022</p></div>
-          <p class="job-role">Desarrollador Laravel</p>
-          <ul><li>Desarrollé aplicaciones financieras y APIs en Laravel para gestionar proyectos internos.</li></ul>
-        </li>
-        <li class="job">
-          <div class="job-header"><h3>Trabajo independiente</h3><p class="job-date">Feb 2019 – May 2020</p></div>
-          <p class="job-role">Desarrollador de software</p>
-          <ul><li>Desarrollé soluciones a medida en PHP y Java, sistemas de punto de venta y actualizaciones para servicios de TI.</li></ul>
-        </li>
-      </ol>
-    </section>
-  </main>
-  <footer class="wrap" id="contacto">
-    <div><strong>Fernando Olmos Lovera</strong><br>Estado de México, México</div>
-    <nav aria-label="Contacto y código">
-      <a href="https://www.linkedin.com/in/fernando-olmos-lovera-09547b183/">LinkedIn</a>
-      <a href="https://github.com/FerFranky">GitHub</a>
-    </nav>
-  </footer>
+    </div>
+  </section>
+
+  <!-- 02 · ESTUDIO DE VIDEOS ANIMADOS -->
+  <section id="estudio">
+    <div class="wrap">
+      <div class="sh reveal">
+        <div>
+          <span class="k" data-i18n="s2_k">02 · Estudio de videos animados con agentes</span>
+          <h2 data-i18n="s2_h">Adaptación multi-agente para Codex y Antigravity</h2>
+        </div>
+        <p data-i18n="s2_p">Fork privado que adapta una herramienta originalmente diseñada para Claude para operar también con Codex y Antigravity en Windows, con estilos propios y generación por partes. Haz clic en cualquier fotograma real para ampliarlo.</p>
+      </div>
+
+      <div class="studio reveal">
+        <figure class="shot" data-zoom="assets/estudio/terror-bosque.jpg" data-cap="Estilo de terror · Bosque nocturno con subtítulos animados">
+          <img src="assets/estudio/terror-bosque.jpg" alt="Fotograma real: estilo de terror en bosque nocturno" loading="lazy">
+          <figcaption data-i18n="st1">Estilo terror · Bosque</figcaption>
+        </figure>
+        <figure class="shot" data-zoom="assets/estudio/oficina-ia.jpg" data-cap="Escena narrativa · Oficina nocturna sobre ingeniería con IA">
+          <img src="assets/estudio/oficina-ia.jpg" alt="Fotograma real: oficina nocturna sobre IA" loading="lazy">
+          <figcaption data-i18n="st2">Narrativa Tech · Oficina</figcaption>
+        </figure>
+        <figure class="shot" data-zoom="assets/estudio/diagrama-ramas.jpg" data-cap="Gráfica animada · Árbol de decisiones y ramas">
+          <img src="assets/estudio/diagrama-ramas.jpg" alt="Fotograma real: árbol de decisiones animado" loading="lazy">
+          <figcaption data-i18n="st3">Infografía · Ramas</figcaption>
+        </figure>
+        <figure class="shot" data-zoom="assets/estudio/narrador-ciudad.jpg" data-cap="Estudio 2D · Narrador frente a skyline con monitores">
+          <img src="assets/estudio/narrador-ciudad.jpg" alt="Fotograma real: narrador frente a ciudad nocturna" loading="lazy">
+          <figcaption data-i18n="st4">Narrador · Skyline</figcaption>
+        </figure>
+        <figure class="shot" data-zoom="assets/estudio/vision-nocturna.jpg" data-cap="Efecto visual · Radar en modo visión nocturna">
+          <img src="assets/estudio/vision-nocturna.jpg" alt="Fotograma real: radar de visión nocturna" loading="lazy">
+          <figcaption data-i18n="st5">HUD · Visión nocturna</figcaption>
+        </figure>
+        <figure class="shot" data-zoom="assets/estudio/atardecer-skyline.jpg" data-cap="Escena editorial · Personaje en atardecer urbano">
+          <img src="assets/estudio/atardecer-skyline.jpg" alt="Fotograma real: personaje en atardecer urbano" loading="lazy">
+          <figcaption data-i18n="st6">Editorial · Atardecer</figcaption>
+        </figure>
+        <figure class="shot" data-zoom="assets/estudio/comparativa-dron.jpg" data-cap="Diagrama comparativo · Dos paneles animados">
+          <img src="assets/estudio/comparativa-dron.jpg" alt="Fotograma real: diagrama comparativo" loading="lazy">
+          <figcaption data-i18n="st7">Comparativa visual</figcaption>
+        </figure>
+        <figure class="shot" data-zoom="assets/estudio/escena-nocturna.jpg" data-cap="Composición 2D · Diálogo nocturno bajo la luna">
+          <img src="assets/estudio/escena-nocturna.jpg" alt="Fotograma real: diálogo nocturno bajo la luna" loading="lazy">
+          <figcaption data-i18n="st8">Diálogo · Noche</figcaption>
+        </figure>
+      </div>
+
+      <div class="facts reveal">
+        <div class="fact"><b class="c-t">Codex + Antigravity</b><span data-i18n="sf1">proveedores integrados sobre la base de Claude</span></div>
+        <div class="fact"><b class="c-c">Windows nativo</b><span data-i18n="sf2">lanzadores PowerShell y flujo local reproducible</span></div>
+        <div class="fact"><b class="c-a">Render por partes</b><span data-i18n="sf3">recuperación de tomas de IA y edición incremental</span></div>
+        <div class="fact"><b class="c-i">Estilos propios</b><span data-i18n="sf4">incluyendo estilo de terror y personalización visual</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · CÓMO TRABAJO CON IA -->
+  <section id="como">
+    <div class="wrap">
+      <div class="sh reveal">
+        <div>
+          <span class="k" data-i18n="s3_k">03 · Cultura AI-First y calidad</span>
+          <h2 data-i18n="s3_h">Agentes de IA respaldados por arquitectura y pruebas</h2>
+        </div>
+        <p data-i18n="s3_p">No uso la IA para improvisar código: diseño flujos donde el análisis, la implementación y la validación operan con contratos claros, pruebas automatizadas y evidencia reproducible.</p>
+      </div>
+
+      <div class="how">
+        <div class="rule reveal" style="--acc:var(--teal)">
+          <span class="n">01</span>
+          <h3 data-i18n="r1_t">Cultura de testing y TDD</h3>
+          <p data-i18n="r1_d">Pruebas unitarias, de funcionalidad, regresión, humo HTTP y escenarios de carga en Locust para detectar contratos rotos antes de liberar.</p>
+        </div>
+        <div class="rule reveal" style="--acc:var(--cyan)">
+          <span class="n">02</span>
+          <h3 data-i18n="r2_t">Roles de agentes desacoplados</h3>
+          <p data-i18n="r2_d">Canonizador (Groq), implementador (Codex) y validador independiente (Antigravity / Claude) trabajando en entornos aislados con evidencia.</p>
+        </div>
+        <div class="rule reveal" style="--acc:var(--amber)">
+          <span class="n">03</span>
+          <h3 data-i18n="r3_t">Decisiones de arquitectura</h3>
+          <p data-i18n="r3_d">Propuestas técnicas orientadas a escalabilidad, desacople hexagonal/modular, aislamiento multi-tenant y procesamiento asíncrono con Kafka.</p>
+        </div>
+        <div class="rule reveal" style="--acc:var(--indigo)">
+          <span class="n">04</span>
+          <h3 data-i18n="r4_t">Medir y observar en producción</h3>
+          <p data-i18n="r4_d">Optimización guiada por evidencia (MySQL, caché selectivo en Redis) y diagnóstico continuo con Sentry y Grafana.</p>
+        </div>
+      </div>
+
+      <div class="pipe reveal" aria-label="Flujo de trabajo con agentes">
+        <span data-i18n="pi1">Issue de GitHub</span><i>→</i>
+        <span data-i18n="pi2">Canonizador · Groq</span><i>→</i>
+        <span data-i18n="pi3">Entorno aislado</span><i>→</i>
+        <span data-i18n="pi4">Implementador · Codex</span><i>→</i>
+        <span data-i18n="pi5">Validador · Antigravity / Claude</span><i>→</i>
+        <span data-i18n="pi6">TDD · Smoke HTTP · Locust</span><i>→</i>
+        <span class="ok" data-i18n="pi7">Entrega verificada ✓</span>
+      </div>
+
+      <div class="extras">
+        <div class="extra reveal">
+          <h3 data-i18n="ex1_t">Orbi Code Agents (CLI)</h3>
+          <p data-i18n="ex1_d">Lee el AGENTS.md de cada repositorio objetivo, estandariza el análisis de incidencias y conserva artefactos de validación en cada corrida.</p>
+        </div>
+        <div class="extra reveal">
+          <h3 data-i18n="ex2_t">LLMs dentro de productos</h3>
+          <p data-i18n="ex2_d">Integración de Groq en producción (Radar Mazahua), beta conversacional (Orbi CV) y Copilot con cuotas de tokens y guardrails en ISP.</p>
+        </div>
+        <div class="extra reveal">
+          <h3 data-i18n="ex3_t">Pruebas de carga y smoke HTTP</h3>
+          <p data-i18n="ex3_d">Preparación de escenarios de carga en Locust y baterías de pruebas de humo HTTP por liberación para apoyar decisiones go/no-go.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · TRAYECTORIA, FORMACIÓN Y STACK -->
+  <section id="trayectoria">
+    <div class="wrap">
+      <div class="sh reveal">
+        <div>
+          <span class="k" data-i18n="s4_k">04 · Trayectoria y formación</span>
+          <h2 data-i18n="s4_h">7+ años construyendo software en producción</h2>
+        </div>
+        <p data-i18n="s4_p">Desde soluciones a medida y liderazgo técnico hasta microservicios de alta concurrencia y plataformas SaaS multi-tenant.</p>
+      </div>
+
+      <div class="route reveal">
+        <div class="stop">
+          <span class="y">Feb 2019 – May 2020</span>
+          <h3>Independiente</h3>
+          <span class="role-sm" data-i18n="tr1_r">Desarrollador de Software</span>
+          <p data-i18n="tr1_d">Soluciones a medida en PHP y Java, sistemas de punto de venta y actualizaciones para servicios de TI.</p>
+        </div>
+        <div class="stop">
+          <span class="y">May 2020 – Abr 2022</span>
+          <h3>Kasu</h3>
+          <span class="role-sm" data-i18n="tr2_r">Desarrollador Laravel</span>
+          <p data-i18n="tr2_d">Desarrollo de aplicaciones financieras y APIs internas con PHP y Laravel para gestión de proyectos.</p>
+        </div>
+        <div class="stop">
+          <span class="y">Feb 2021 – Sep 2023</span>
+          <h3>Panamotors Trucks</h3>
+          <span class="role-sm" data-i18n="tr3_r">Líder Técnico (3 devs)</span>
+          <p data-i18n="tr3_d">Arquitectura, ERP automotriz en React y pagos (Conekta, Stripe, Mercado Pago, PayPal). En Incognitrade: plataforma de cursos en Vue.js y app móvil en Ionic/Angular y React Native.</p>
+        </div>
+        <div class="stop">
+          <span class="y">Sep 2023 – Jul 2024</span>
+          <h3>Afirma Solutions</h3>
+          <span class="role-sm" data-i18n="tr4_r">Full Stack · Backend Lead</span>
+          <p data-i18n="tr4_d">Liderazgo backend de plataforma de cursos en microservicios PHP/Laravel, integración de Zoom, MySQL, PostgreSQL, Keycloak y Docker.</p>
+        </div>
+        <div class="stop now">
+          <span class="y">Jul 2024 – Nov 2026</span>
+          <h3>EnviaFlores.com</h3>
+          <span class="role-sm" data-i18n="tr5_r">Desarrollador Full Stack</span>
+          <p data-i18n="tr5_d">Migración CakePHP → Laravel/FrankenPHP/Octane, carrito por ciudad, Kafka, Redis (3–4 s → 600–800 ms), cultura de testing, cultura AI-First y arquitectura escalable.</p>
+        </div>
+      </div>
+
+      <!-- Education + Scientific Publication -->
+      <div class="acad-grid reveal">
+        <div class="acad-card pub">
+          <span class="k" data-i18n="pub_k">Publicación científica · Deep Learning</span>
+          <h3><a href="https://rcs.cic.ipn.mx/2019_148_7/Clasificador%20de%20plantas%20medicinales%20por%20medio%20de%20Deep%20Learning.pdf" target="_blank" rel="noopener">Clasificador de plantas medicinales por medio de Deep Learning ↗</a></h3>
+          <p data-i18n-html="pub_d">Coautor en <b>Research in Computing Science</b>, Vol. 148(7), pp. 65–78 (2019). Investigación aplicada en clasificación automática de imágenes de plantas medicinales mediante redes neuronales convolucionales (CNN).</p>
+          <div class="edu-pills">
+            <a href="https://rcs.cic.ipn.mx/2019_148_7/Clasificador%20de%20plantas%20medicinales%20por%20medio%20de%20Deep%20Learning.pdf" target="_blank" rel="noopener" data-i18n="pub_pdf">Ver artículo PDF (IPN) ↗</a>
+            <span>Research in Computing Science · 2019</span>
+            <span>Deep Learning · CNN</span>
+          </div>
+        </div>
+        <div class="acad-card">
+          <span class="k" data-i18n="edu_k">Formación académica y certificaciones</span>
+          <h3 data-i18n="edu_h">Ingeniería en Sistemas Computacionales</h3>
+          <p data-i18n="edu_d">Tecnológico de Estudios Superiores de Jocotitlán (2014 – 2018) · Especialidad en Redes de Computadoras y Sistemas Distribuidos.</p>
+          <div class="edu-pills">
+            <a href="https://www.credly.com/go/XhqW9sI8" target="_blank" rel="noopener">Google AI Fundamentals · Badge Credly ↗</a>
+            <a href="https://coursera.org/verify/AG55MJLBY2KK" target="_blank" rel="noopener">Google AI Fundamentals · Coursera ↗</a>
+            <a href="https://coursera.org/verify/RYTLR2YIPVD4" target="_blank" rel="noopener">AI for Research &amp; Insights · Coursera ↗</a>
+            <a href="https://coursera.org/verify/BH32BXGX9D8V" target="_blank" rel="noopener">AI for Brainstorming &amp; Planning · Coursera ↗</a>
+            <a href="https://coursera.org/verify/0W949XOCIDCJ" target="_blank" rel="noopener">AI for Writing &amp; Communicating · Coursera ↗</a>
+            <a href="https://coursera.org/verify/KDX4NUAV2NAU" target="_blank" rel="noopener">AI for Content Creation · Coursera ↗</a>
+            <span>Google AI for App Building · Coursera (2026)</span>
+            <span>Google AI for Data Analysis · Coursera (2026)</span>
+            <span>GitHub Copilot · Microsoft Learn</span>
+            <span>Angular Expert · Udemy (2024)</span>
+            <span>Arquitectura de Software · Platzi (2022)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Stack Matrix -->
+      <div class="stack-grid reveal">
+        <div class="stack-box">
+          <h4 data-i18n="st_b">Back-End &amp; Eventos</h4>
+          <div class="chips">
+            <span class="chip">PHP 8</span><span class="chip">Laravel</span><span class="chip">FrankenPHP</span><span class="chip">Octane</span><span class="chip">CakePHP</span><span class="chip">Python</span><span class="chip">Django / Flask</span><span class="chip">Kafka</span>
+          </div>
+        </div>
+        <div class="stack-box">
+          <h4 data-i18n="st_f">Front-End &amp; Móvil</h4>
+          <div class="chips">
+            <span class="chip">Vue.js</span><span class="chip">Inertia</span><span class="chip">React</span><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">TypeScript</span><span class="chip">Angular / Ionic</span>
+          </div>
+        </div>
+        <div class="stack-box">
+          <h4 data-i18n="st_a">IA &amp; Automatización</h4>
+          <div class="chips">
+            <span class="chip">Groq</span><span class="chip">OpenAI Codex</span><span class="chip">Claude</span><span class="chip">Antigravity</span><span class="chip">Orquestación de agentes</span><span class="chip">LLM Guardrails</span>
+          </div>
+        </div>
+        <div class="stack-box">
+          <h4 data-i18n="st_q">Datos, Calidad &amp; Infra</h4>
+          <div class="chips">
+            <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">Docker</span><span class="chip">Cloudflare</span><span class="chip">TDD / PHPUnit</span><span class="chip">Playwright</span><span class="chip">Locust</span><span class="chip">Sentry / Grafana</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · CONTACTO -->
+  <section id="contacto" style="padding-bottom:24px">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <span class="k" data-i18n="s5_k">05 · Contacto</span>
+          <h2 data-i18n="s5_h">¿Construimos software escalable con IA y pruebas reales?</h2>
+          <p data-i18n="s5_p">Disponible para oportunidades remotas e híbridas como AI Agents / Automation Engineer, Senior Software Engineer (PHP/Laravel / Full Stack) o Technical Lead. Con gusto muestro arquitectura, código y demos en vivo.</p>
+        </div>
+        <div class="rows">
+          <div class="row">
+            <div>
+              <small data-i18n="c_email">Correo electrónico</small>
+              <a href="mailto:fol9602@gmail.com"><span>fol9602@gmail.com</span></a>
+            </div>
+            <button type="button" class="copy-btn" id="copy-email" data-i18n="copy_btn">Copiar</button>
+          </div>
+          <a class="row" href="https://www.linkedin.com/in/fernando-olmos-lovera-09547b183/" target="_blank" rel="noopener">
+            <div>
+              <small>LinkedIn</small>
+              <span>Fernando Olmos Lovera</span>
+            </div>
+            <em>↗</em>
+          </a>
+          <a class="row" href="https://github.com/FerFranky" target="_blank" rel="noopener">
+            <div>
+              <small>GitHub</small>
+              <span>github.com/FerFranky</span>
+            </div>
+            <em>↗</em>
+          </a>
+          <div class="row">
+            <div>
+              <small data-i18n="c_loc">Ubicación y modalidad</small>
+              <span data-i18n="c_loc_v">Estado de México · Remoto e híbrido</span>
+            </div>
+            <em>MX</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Fernando Olmos Lovera · FerFranky</span>
+    <span data-i18n="footer_r">Hecho a mano · HTML, CSS y JS sin frameworks pesados · Capturas reales</span>
+  </div>
+</footer>
+
+<!-- CASE STUDY MODAL -->
+<dialog id="case-modal" aria-labelledby="cm-title">
+  <div class="dh">
+    <button class="x" type="button" id="cm-close" aria-label="Cerrar">×</button>
+    <div id="cm-media" class="dshots one"></div>
+  </div>
+  <div class="db">
+    <span class="k" id="cm-k"></span>
+    <h3 id="cm-title"></h3>
+    <div class="chips" id="cm-chips"></div>
+    <div class="case-cols" id="cm-cols"></div>
+    <h4 class="subh" id="cm-list-title"></h4>
+    <ul id="cm-list"></ul>
+    <div class="modal-footer">
+      <p class="note" id="cm-note"></p>
+      <div id="cm-links" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- LIGHTBOX MODAL -->
+<dialog id="lb-modal" class="lb" aria-label="Vista ampliada">
+  <div class="dh">
+    <button class="x" type="button" id="lb-close" aria-label="Cerrar">×</button>
+    <img id="lb-img" src="" alt="">
+    <p id="lb-cap"></p>
+  </div>
+</dialog>
+
+<script>
+const I18N = {
+  es: {
+    skip: "Saltar al contenido",
+    nav_projects: "Proyectos",
+    nav_studio: "Estudio IA",
+    nav_how: "Cómo trabajo",
+    nav_career: "Trayectoria",
+    nav_contact: "Contacto",
+    nav_avail: "Disponible · Remoto e híbrido",
+    hero_title: 'Construyo plataformas escalables con <span class="hl">agentes de IA</span> y cultura de pruebas.',
+    hero_loc: "· Estado de México · Remoto e híbrido",
+    hero_lead: '<b>Más de 7 años</b> diseñando plataformas web, microservicios y sistemas <b>SaaS multi-tenant</b>. En EnviaFlores.com impulsé la migración a <b>Laravel + FrankenPHP + Octane</b>, reduciendo procesos clave de <b>3–4 s a 600–800 ms</b>, y promoví la cultura de <b>testing</b> y flujos <b>AI-First</b> con agentes.',
+    cta_work: "Ver proyectos ↓",
+    cta_email: "Escríbeme",
+    hb_perf: "Optimización MySQL, Redis y Kafka",
+    hb_isp: "De definición a operación multi-tenant",
+    m1: "años construyendo software en producción",
+    m2: "optimización de procesos clave en EnviaFlores",
+    m3: "implementación end-to-end de la plataforma ISP",
+    m4: "equipo liderado en Panamotors Trucks",
+    s1_k: "01 · Trabajo seleccionado",
+    s1_h: "Plataformas, productos y arquitectura real",
+    s1_p: "Capturas reales de entornos locales demo, sitios en producción y casos de estudio. Abre cualquier tarjeta para ver el reto, mi aporte y las pruebas.",
+    f_all: "Todo",
+    f_saas: "SaaS & Enterprise",
+    f_ai: "IA & Agentes",
+    f_mobile: "Móvil & Juegos",
+    tag_isp: "Captura real (demo sintética) · Beta · Privado",
+    p_isp_t: "ISP multi-tenant · Plataforma operativa y comercial",
+    p_isp_d: "Implementé cerca del 90 % de la plataforma: arquitectura multi-tenant con base de datos aislada por ISP, ficha 360 de abonados, contratos, facturación, mini POS, soporte, Copilot IA con límites de tokens, Playwright E2E y despliegue con Cloudflare.",
+    p_isp_s: "de la definición inicial hasta la operación con tenants y Cloudflare",
+    tag_ef: "Caso empresarial · 14 de febrero",
+    p_ef_t: "E-commerce de alta concurrencia, Kafka y cultura AI-First",
+    p_ef_d: "Migración de reglas del carrito y backend de ventas de CakePHP a Laravel + FrankenPHP + Octane. Optimización MySQL/Redis/Kafka, cultura de testing (TDD y Locust) y decisiones arquitectónicas clave rumbo al 14 de febrero.",
+    p_ef_s: "reducción en procesos críticos con MySQL, Redis y Kafka",
+    tag_pos: "Producto en equipo · Privado",
+    p_pos_t: "POS multi-tenant y base móvil en React Native",
+    p_pos_d: "Participé en el proceso de ingeniería y aporté a la implementación multi-tenant de la plataforma de punto de venta, además de desarrollar la base de su aplicación móvil con React Native y Expo.",
+    p_pos_s: "aislamiento por comercio y arquitectura base móvil",
+    tag_prod: "Captura real · En producción",
+    p_radar_d: "Plataforma de noticias regionales en producción sobre un monolito modular en Laravel. Ingiere fuentes RSS, redacta notas asistidas con Groq y automatiza la publicación mediante el agente Muse.",
+    tag_beta: "Captura real · En beta",
+    p_orbicv_d: "Agente conversacional con Groq que recopila la trayectoria del usuario por WhatsApp y Telegram (texto o notas de voz) y genera un CV adaptado a filtros ATS. Arquitectura hexagonal estricta y pagos con Mercado Pago.",
+    tag_dev: "App móvil · En desarrollo",
+    p_aurora_d: "Desarrollo de la aplicación móvil en React Native / Expo: pantallas de mercados, gráficos en WebView, watchlist con FlashList, alertas de precio y acceso biométrico.",
+    tag_gplay_up: "Captura real · Google Play",
+    p_foodball_d: "Videojuego arcade de fútbol desarrollado con asistencia de agentes de IA en Godot 4. Publicado en Google Play y recibiendo actualizaciones continuas.",
+    tag_gplay: "Google Play · Android",
+    p_geo_d: "App publicada en Google Play para medir terrenos en campo con GPS: captura puntos, dibuja el plano interactivo y calcula área y perímetro en tiempo real.",
+    tag_priv: "Herramienta propia · Privado",
+    p_orbiag_d: "CLI reutilizable para resolver issues de GitHub en tres etapas desacopladas: Canonizador → Implementador (Codex) → Validador independiente (Antigravity/Gemini), usando entornos aislados y evidencia verificable.",
+    tag_pub: "Repositorio público · Laravel",
+    p_clean_d: "Repositorio público en Laravel que ejemplifica la separación por capas con casos de uso, interfaces, repositorios e inyección de dependencias para mantener lógica de dominio desacoplada y testeable.",
+    view_case: "Ver caso completo →",
+    view_gh: "Ver código en GitHub ↗",
+    s2_k: "02 · Estudio de videos animados con agentes",
+    s2_h: "Adaptación multi-agente para Codex y Antigravity",
+    s2_p: "Fork privado que adapta una herramienta originalmente diseñada para Claude para operar también con Codex y Antigravity en Windows, con estilos propios y generación por partes. Haz clic en cualquier fotograma real para ampliarlo.",
+    st1: "Estilo terror · Bosque", st2: "Narrativa Tech · Oficina", st3: "Infografía · Ramas", st4: "Narrador · Skyline",
+    st5: "HUD · Visión nocturna", st6: "Editorial · Atardecer", st7: "Comparativa visual", st8: "Diálogo · Noche",
+    sf1: "proveedores integrados sobre la base de Claude",
+    sf2: "lanzadores PowerShell y flujo local reproducible",
+    sf3: "recuperación de tomas de IA y edición incremental",
+    sf4: "incluyendo estilo de terror y personalización visual",
+    s3_k: "03 · Cultura AI-First y calidad",
+    s3_h: "Agentes de IA respaldados por arquitectura y pruebas",
+    s3_p: "No uso la IA para improvisar código: diseño flujos donde el análisis, la implementación y la validación operan con contratos claros, pruebas automatizadas y evidencia reproducible.",
+    r1_t: "Cultura de testing y TDD",
+    r1_d: "Pruebas unitarias, de funcionalidad, regresión, humo HTTP y escenarios de carga en Locust para detectar contratos rotos antes de liberar.",
+    r2_t: "Roles de agentes desacoplados",
+    r2_d: "Canonizador (Groq), implementador (Codex) y validador independiente (Antigravity / Claude) trabajando en entornos aislados con evidencia.",
+    r3_t: "Decisiones de arquitectura",
+    r3_d: "Propuestas técnicas orientadas a escalabilidad, desacople hexagonal/modular, aislamiento multi-tenant y procesamiento asíncrono con Kafka.",
+    r4_t: "Medir y observar en producción",
+    r4_d: "Optimización guiada por evidencia (MySQL, caché selectivo en Redis) y diagnóstico continuo con Sentry y Grafana.",
+    pi1: "Issue de GitHub", pi2: "Canonizador · Groq", pi3: "Entorno aislado", pi4: "Implementador · Codex",
+    pi5: "Validador · Antigravity / Claude", pi6: "TDD · Smoke HTTP · Locust", pi7: "Entrega verificada ✓",
+    ex1_t: "Orbi Code Agents (CLI)",
+    ex1_d: "Lee el AGENTS.md de cada repositorio objetivo, estandariza el análisis de incidencias y conserva artefactos de validación en cada corrida.",
+    ex2_t: "LLMs dentro de productos",
+    ex2_d: "Integración de Groq en producción (Radar Mazahua), beta conversacional (Orbi CV) y Copilot con cuotas de tokens y guardrails en ISP.",
+    ex3_t: "Pruebas de carga y smoke HTTP",
+    ex3_d: "Preparación de escenarios de carga en Locust y baterías de pruebas de humo HTTP por liberación para apoyar decisiones go/no-go.",
+    s4_k: "04 · Trayectoria y formación",
+    s4_h: "7+ años construyendo software en producción",
+    s4_p: "Desde soluciones a medida y liderazgo técnico hasta microservicios de alta concurrencia y plataformas SaaS multi-tenant.",
+    tr1_r: "Desarrollador de Software",
+    tr1_d: "Soluciones a medida en PHP y Java, sistemas de punto de venta y actualizaciones para servicios de TI.",
+    tr2_r: "Desarrollador Laravel",
+    tr2_d: "Desarrollo de aplicaciones financieras y APIs internas con PHP y Laravel para gestión de proyectos.",
+    tr3_r: "Líder Técnico (3 devs)",
+    tr3_d: "Arquitectura, ERP automotriz en React y pagos (Conekta, Stripe, Mercado Pago, PayPal). En Incognitrade: plataforma de cursos en Vue.js y app móvil en Ionic/Angular y React Native.",
+    tr4_r: "Full Stack · Backend Lead",
+    tr4_d: "Liderazgo backend de plataforma de cursos en microservicios PHP/Laravel, integración de Zoom, MySQL, PostgreSQL, Keycloak y Docker.",
+    tr5_r: "Desarrollador Full Stack",
+    tr5_d: "Migración CakePHP → Laravel/FrankenPHP/Octane, carrito por ciudad, Kafka, Redis (3–4 s → 600–800 ms), cultura de testing, cultura AI-First y arquitectura escalable.",
+    pub_k: "Publicación científica · Deep Learning",
+    pub_pdf: "Ver artículo PDF (IPN) ↗",
+    pub_d: 'Coautor en <b>Research in Computing Science</b>, Vol. 148(7), pp. 65–78 (2019). Investigación aplicada en clasificación automática de imágenes de plantas medicinales mediante redes neuronales convolucionales (CNN).',
+    edu_k: "Formación académica y certificaciones",
+    edu_h: "Ingeniería en Sistemas Computacionales",
+    edu_d: "Tecnológico de Estudios Superiores de Jocotitlán (2014 – 2018) · Especialidad en Redes de Computadoras y Sistemas Distribuidos.",
+    st_b: "Back-End & Eventos", st_f: "Front-End & Móvil", st_a: "IA & Automatización", st_q: "Datos, Calidad & Infra",
+    s5_k: "05 · Contacto",
+    s5_h: "¿Construimos software escalable con IA y pruebas reales?",
+    s5_p: "Disponible para oportunidades remotas e híbridas como AI Agents / Automation Engineer, Senior Software Engineer (PHP/Laravel / Full Stack) o Technical Lead. Con gusto muestro arquitectura, código y demos en vivo.",
+    c_email: "Correo electrónico", copy_btn: "Copiar", copied_btn: "Copiado ✓",
+    c_loc: "Ubicación y modalidad", c_loc_v: "Estado de México · Remoto e híbrido",
+    footer_r: "Hecho a mano · HTML, CSS y JS sin frameworks pesados · Capturas reales"
+  },
+  en: {
+    skip: "Skip to content",
+    nav_projects: "Projects",
+    nav_studio: "AI Studio",
+    nav_how: "How I work",
+    nav_career: "Experience",
+    nav_contact: "Contact",
+    nav_avail: "Available · Remote & Hybrid",
+    hero_title: 'I build scalable platforms with <span class="hl">AI agents</span> and a testing-first culture.',
+    hero_loc: "· State of Mexico · Remote & Hybrid",
+    hero_lead: '<b>7+ years</b> building web platforms, microservices, and <b>multi-tenant SaaS</b> systems. At EnviaFlores.com I contributed to the <b>Laravel + FrankenPHP + Octane</b> migration, cutting critical processes from <b>3–4 s to 600–800 ms</b> while championing <b>testing</b> and <b>AI-First</b> engineering.',
+    cta_work: "Explore projects ↓",
+    cta_email: "Email me",
+    hb_perf: "MySQL, Redis & Kafka tuning",
+    hb_isp: "From definition to multi-tenant ops",
+    m1: "years shipping production software",
+    m2: "critical process optimization at EnviaFlores",
+    m3: "end-to-end build of the ISP SaaS platform",
+    m4: "engineering team led at Panamotors Trucks",
+    s1_k: "01 · Selected work",
+    s1_h: "Real platforms, shipped products & architecture",
+    s1_p: "Real captures from local synthetic demos, live production sites, and technical case studies. Open any card for problem, build details, and verification.",
+    f_all: "All",
+    f_saas: "SaaS & Enterprise",
+    f_ai: "AI & Agents",
+    f_mobile: "Mobile & Games",
+    tag_isp: "Real capture (synthetic demo) · Beta · Private",
+    p_isp_t: "Multi-tenant ISP · Commercial & Operations SaaS",
+    p_isp_d: "Built ~90% of the platform from architecture definition to operational rollout: isolated DB-per-tenant multitenancy, 360° subscriber view, contracts, billing, mini POS, support, token-limited AI Copilot, Playwright E2E, and Cloudflare setup.",
+    p_isp_s: "from initial definition through multi-tenant ops & Cloudflare",
+    tag_ef: "Enterprise case · Valentine's Day peak",
+    p_ef_t: "High-concurrency e-commerce, Kafka & AI-First culture",
+    p_ef_d: "Migrated cart rules and sales backend from CakePHP to Laravel + FrankenPHP + Octane. Tuned MySQL/Redis/Kafka, championed TDD & Locust testing culture, AI-First workflows, and key architectural proposals.",
+    p_ef_s: "latency reduction on key backend processes",
+    tag_pos: "Team product · Private repo",
+    p_pos_t: "Multi-tenant POS & React Native mobile foundation",
+    p_pos_d: "Participated across the engineering lifecycle, contributed to the multi-tenant implementation of the POS platform, and built the React Native / Expo mobile app foundation.",
+    p_pos_s: "per-merchant isolation & mobile app foundation",
+    tag_prod: "Real capture · In production",
+    p_radar_d: "Regional news platform live in production built as a modular Laravel monolith. Ingests RSS feeds, drafts articles with Groq, and automates publishing via the Muse agent.",
+    tag_beta: "Real capture · In beta",
+    p_orbicv_d: "Groq-powered conversational agent collecting user experience over WhatsApp & Telegram (text or voice notes) to generate ATS-ready resumes. Strict hexagonal PHP 8.3 architecture with Mercado Pago.",
+    tag_dev: "Mobile app · In development",
+    p_aurora_d: "Native mobile application in React Native / Expo & TypeScript: markets, WebView chart bridge, FlashList watchlist, price alerts, risk modal, and biometric auth.",
+    tag_gplay_up: "Real capture · Google Play",
+    p_foodball_d: "Arcade soccer video game built with AI agent assistance in Godot 4. Published on Google Play and actively receiving updates.",
+    tag_gplay: "Google Play · Android",
+    p_geo_d: "Android app published on Google Play for measuring land parcels via GPS: captures coordinates, draws the interactive polygon, and computes area & perimeter in real time.",
+    tag_priv: "Custom CLI · Private repo",
+    p_orbiag_d: "Reusable CLI orchestrating GitHub issues across three decoupled stages: Canonizer → Implementer (Codex) → Independent Validator (Antigravity/Gemini) with isolated environments and verifiable evidence.",
+    tag_pub: "Public repo · Laravel",
+    p_clean_d: "Public Laravel reference repository demonstrating clean separation of concerns via use cases, interfaces, repositories, and dependency injection.",
+    view_case: "View full case study →",
+    view_gh: "View code on GitHub ↗",
+    s2_k: "02 · Agent-powered animated video studio",
+    s2_h: "Multi-agent adaptation for Codex & Antigravity",
+    s2_p: "Private fork adapting a Claude-based 2D/3D video production tool to also run with Codex and Antigravity on Windows, adding chunked generation and custom visual styles. Click any real frame to zoom.",
+    st1: "Horror style · Forest", st2: "Tech narrative · Office", st3: "Infographic · Branches", st4: "Host · City skyline",
+    st5: "HUD · Night vision", st6: "Editorial · Sunset", st7: "Visual comparison", st8: "Dialogue · Moonlit",
+    sf1: "providers integrated on top of the Claude engine",
+    sf2: "PowerShell launchers & reproducible local flow",
+    sf3: "chunked rendering & AI shot recovery",
+    sf4: "including custom horror & visual themes",
+    s3_k: "03 · AI-First culture & engineering rigor",
+    s3_h: "AI agents backed by architecture and tests",
+    s3_p: "I don't use AI to wing code: I design structured workflows where analysis, implementation, and validation operate with explicit contracts, automated tests, and reproducible evidence.",
+    r1_t: "Testing culture & TDD",
+    r1_d: "Unit, feature, regression, HTTP smoke, and Locust load tests to catch contract breaks and regressions before every release.",
+    r2_t: "Decoupled agent roles",
+    r2_d: "Canonizer (Groq), implementer (Codex), and independent validator (Antigravity / Claude) running in isolated environments with evidence.",
+    r3_t: "Scalable architecture decisions",
+    r3_d: "Technical proposals focused on scalability, modular/hexagonal decoupling, strict multi-tenancy, and Kafka async processing.",
+    r4_t: "Measure & observe in production",
+    r4_d: "Evidence-driven optimization (MySQL indexing, selective Redis caching) paired with Sentry and Grafana diagnostics.",
+    pi1: "GitHub Issue", pi2: "Canonizer · Groq", pi3: "Isolated env", pi4: "Implementer · Codex",
+    pi5: "Validator · Antigravity / Claude", pi6: "TDD · HTTP Smoke · Locust", pi7: "Verified delivery ✓",
+    ex1_t: "Orbi Code Agents (CLI)",
+    ex1_d: "Reads each target repository's AGENTS.md, standardizes issue refinement, and archives validation evidence per run.",
+    ex2_t: "LLMs inside real products",
+    ex2_d: "Groq in production (Radar Mazahua), conversational beta (Orbi CV), and token-capped Copilot with guardrails inside ISP.",
+    ex3_t: "Load & HTTP smoke suites",
+    ex3_d: "Locust load scenarios and release-specific HTTP smoke tests supporting confident production go/no-go decisions.",
+    s4_k: "04 · Career, education & publication",
+    s4_h: "7+ years shipping production software",
+    s4_p: "From custom software and technical leadership to high-concurrency microservices and multi-tenant SaaS platforms.",
+    tr1_r: "Software Developer",
+    tr1_d: "Custom PHP and Java solutions, point-of-sale systems, and IT service upgrades.",
+    tr2_r: "Laravel Developer",
+    tr2_d: "Built financial applications and internal project-management APIs with PHP and Laravel.",
+    tr3_r: "Technical Lead (3 devs)",
+    tr3_d: "Architecture, React automotive ERP, and payments (Conekta, Stripe, Mercado Pago, PayPal). For Incognitrade: Vue.js course platform and mobile app in Ionic/Angular & React Native.",
+    tr4_r: "Full Stack · Backend Lead",
+    tr4_d: "Led backend microservices in PHP/Laravel for a course platform; integrated Zoom, MySQL, PostgreSQL, Keycloak, and Docker.",
+    tr5_r: "Full Stack Developer",
+    tr5_d: "CakePHP → Laravel/FrankenPHP/Octane migration, city-level cart rules, Kafka, Redis (3–4 s → 600–800 ms), testing culture, AI-First culture, and scalable architecture.",
+    pub_k: "Scientific Publication · Deep Learning",
+    pub_pdf: "Read Paper PDF (IPN) ↗",
+    pub_d: 'Co-author in <b>Research in Computing Science</b>, Vol. 148(7), pp. 65–78 (2019). Applied research on medicinal plant image classification using Convolutional Neural Networks (CNNs).',
+    edu_k: "Education & Certifications",
+    edu_h: "B.S. in Computer Systems Engineering",
+    edu_d: "Tecnológico de Estudios Superiores de Jocotitlán (2014 – 2018) · Specialization in Computer Networks and Distributed Systems.",
+    st_b: "Back-End & Events", st_f: "Front-End & Mobile", st_a: "AI & Automation", st_q: "Data, Quality & Infra",
+    s5_k: "05 · Contact",
+    s5_h: "Let's build scalable software with AI & real tests.",
+    s5_p: "Available for remote and hybrid opportunities as AI Agents / Automation Engineer, Senior Software Engineer (PHP/Laravel / Full Stack), or Technical Lead. Happy to walk through architecture, code, and live demos.",
+    c_email: "Email", copy_btn: "Copy", copied_btn: "Copied ✓",
+    c_loc: "Location & Availability", c_loc_v: "State of Mexico · Remote & Hybrid",
+    footer_r: "Handcrafted · Lean HTML, CSS & JS · Real captures"
+  }
+};
+
+const CASES = {
+  "m-isp": {
+    shots: [
+      { src: "assets/isp-dashboard.jpg", cap: "Mesa ISP · Panel operativo con KPIs, próximos servicios y Copilot IA (datos 100 % sintéticos)" },
+      { src: "assets/isp-customers.jpg", cap: "Ficha 360 del abonado · Contrato 300/150 Mbps, cartera, tickets y expediente (demo sintética)" },
+      { src: "assets/isp-pos.jpg", cap: "Punto de venta integrado · Catálogo de equipos ONT, cargos y caja (demo sintética)" }
+    ],
+    layout: "three",
+    chips: ["PHP 8.3+", "Laravel 13", "Vue 3", "Inertia", "Spatie Multitenancy", "PostgreSQL", "Redis", "Python", "Playwright", "Cloudflare"],
+    es: {
+      k: "CodeWave Innovations · SaaS Multi-tenant · Beta",
+      title: "ISP multi-tenant · Plataforma operativa y comercial",
+      cols: [
+        { h: "Reto", p: "Operar múltiples proveedores de internet sobre una misma aplicación con aislamiento estricto de bases de datos, sesiones, archivos y operación comercial." },
+        { h: "Mi aporte (~90 %)", p: "Implementación de punta a punta desde la definición hasta la puesta en marcha operativa: arquitectura multi-tenant, módulos comerciales/red, Copilot IA y Cloudflare." },
+        { h: "Calidad y seguridad", p: "Postura fail-closed sin contexto de tenant, MFA administrativo, pruebas PHPUnit multi-tenant, ejecutor Python con contrato HTTP y Playwright E2E." }
+      ],
+      listTitle: "Capacidades construidas",
+      bullets: [
+        "<b>Fundación multi-tenant:</b> Spatie Multitenancy 4.3 resolviendo dominios antes de autenticar, BD PostgreSQL por ISP, caché y archivos privados aislados.",
+        "<b>Operación comercial 360°:</b> ficha de abonados, planes, contratos, facturación mensual, cartera, caja/turnos, inventario de equipos y mini POS.",
+        "<b>Soporte y red:</b> tickets, visitas técnicas, órdenes de instalación y servicio ejecutor desacoplado en Python.",
+        "<b>Copilot IA con guardrails:</b> asistente Groq con límites de peticiones/tokens, ocultamiento de errores del proveedor y protección contra fuga de reglas internas."
+      ],
+      note: "Repositorio privado (CodeWave-Innovations/ISP). Capturas tomadas del entorno demo local con datos sintéticos; walkthrough técnico disponible en entrevista."
+    },
+    en: {
+      k: "CodeWave Innovations · Multi-tenant SaaS · Beta",
+      title: "Multi-tenant ISP · Commercial & Operations Platform",
+      cols: [
+        { h: "Challenge", p: "Operate multiple ISPs on a shared application with strict isolation across databases, sessions, private files, and daily commercial operations." },
+        { h: "My contribution (~90%)", p: "End-to-end build from definition to operational rollout: multi-tenant architecture, commercial/network modules, AI Copilot, and Cloudflare setup." },
+        { h: "Quality & security", p: "Fail-closed tenancy without valid host context, admin MFA, multi-tenant PHPUnit suites, HTTP-contract Python executor, and Playwright E2E." }
+      ],
+      listTitle: "Key capabilities built",
+      bullets: [
+        "<b>Multi-tenant core:</b> Spatie Multitenancy 4.3 resolving domains pre-auth, dedicated PostgreSQL DB per ISP, isolated cache/queues/files.",
+        "<b>360° commercial operations:</b> subscribers, plans, contracts, billing, ledger, cash shifts, hardware inventory, and integrated mini POS.",
+        "<b>Support & network:</b> tickets, field visits, installation orders, and decoupled Python network executor.",
+        "<b>Guarded AI Copilot:</b> Groq assistant with rate/token limits, provider error masking, and prompt/rule leakage protection."
+      ],
+      note: "Private repository (CodeWave-Innovations/ISP). Screenshots captured from the local synthetic demo environment; live technical walkthrough available in interviews."
+    }
+  },
+  "m-ef": {
+    shots: [{ src: "assets/cover-enviaflores.svg", cap: "Optimización de procesos críticos en EnviaFlores: de 3–4 s a 600–800 ms" }],
+    layout: "one",
+    chips: ["PHP 8", "Laravel", "FrankenPHP", "Octane", "CakePHP", "MySQL", "Redis", "Kafka", "Locust", "Sentry", "Grafana", "Groq", "Codex", "Claude"],
+    es: {
+      k: "EnviaFlores.com · Jul 2024 – Nov 2026",
+      title: "Migración, rendimiento y cultura AI-First rumbo al 14 de febrero",
+      cols: [
+        { h: "Contexto", p: "Preparación de la plataforma de comercio electrónico de alta concurrencia para el pico del 14 de febrero, modernizando flujos críticos de CakePHP a Laravel." },
+        { h: "Qué construí e impulsé", p: "Migración del carrito y reglas por ciudad, optimización MySQL + caché selectivo Redis + eventos Kafka, cultura de testing (TDD/Locust) y flujos AI-First." },
+        { h: "Impacto confirmado", p: "Procesos específicos reducidos de 3–4 s a 600–800 ms, mayor confiabilidad en liberaciones y bases arquitectónicas escalables y robustas." }
+      ],
+      listTitle: "Aportes clave en equipo",
+      bullets: [
+        "<b>Migración a Laravel + FrankenPHP + Octane:</b> migré y optimicé reglas del carrito para validar disponibilidad de productos por ciudad en México, participando de inicio a producción y mantenimiento.",
+        "<b>Rendimiento y asincronía:</b> optimicé consultas e índices MySQL, implementé caché selectivo en Redis y promoví comandos asíncronos con Kafka para tareas de archivos y eventos de Meta Pixel.",
+        "<b>Cultura de testing:</b> impulsé TDD, pruebas unitarias y de funcionalidad para detectar regresiones/contratos rotos, y mantuve escenarios de carga en Locust + diagnóstico en Sentry y Grafana.",
+        "<b>Cultura AI-First y arquitectura:</b> integré flujos con Groq, Codex y Claude para estructurar incidencias, implementar cambios y preparar pruebas de humo HTTP, junto a propuestas arquitectónicas clave."
+      ],
+      note: "Experiencia profesional en plataforma privada de EnviaFlores.com. Cifras y responsabilidades confirmadas directamente de mi trayectoria."
+    },
+    en: {
+      k: "EnviaFlores.com · Jul 2024 – Nov 2026",
+      title: "Migration, performance & AI-First culture for Valentine's Day",
+      cols: [
+        { h: "Context", p: "Preparing a high-concurrency e-commerce platform for the Valentine's Day traffic peak while modernizing critical flows from CakePHP to Laravel." },
+        { h: "What I built & championed", p: "City-aware cart migration, MySQL/Redis/Kafka optimization, TDD & Locust testing culture, AI-First agent workflows, and scalability proposals." },
+        { h: "Verified impact", p: "Reduced specific backend processes from 3–4 s down to 600–800 ms, strengthened release confidence, and improved platform scalability." }
+      ],
+      listTitle: "Key team contributions",
+      bullets: [
+        "<b>CakePHP → Laravel + FrankenPHP + Octane:</b> migrated and optimized cart availability rules by city across Mexico from inception to production.",
+        "<b>Performance & async events:</b> optimized MySQL queries/indexes, introduced selective Redis caching, and offloaded file tasks and Meta Pixel events to Kafka.",
+        "<b>Testing culture:</b> championed TDD, unit/feature contract tests, Locust load scenarios, and production diagnostics with Sentry and Grafana.",
+        "<b>AI-First & architecture:</b> worked with Groq, Codex, and Claude for issue refinement, implementation, and release HTTP smoke tests alongside key architectural proposals."
+      ],
+      note: "Enterprise experience on EnviaFlores.com's private platform. Metrics and responsibilities verified directly from my track record."
+    }
+  },
+  "m-pos": {
+    shots: [{ src: "assets/cover-pos.svg", cap: "Arquitectura multi-tenant y base móvil React Native del POS" }],
+    layout: "one",
+    chips: ["Laravel", "PostgreSQL", "Redis", "React Native", "Expo", "Docker"],
+    es: {
+      k: "CodeWave Innovations · Producto en equipo",
+      title: "POS multi-tenant y base móvil en React Native",
+      cols: [
+        { h: "Reto", p: "Construir una plataforma de punto de venta dockerizada capaz de atender múltiples comercios de forma aislada desde web y dispositivos móviles." },
+        { h: "Mi aporte", p: "Participé en el proceso de ingeniería, aporté a la implementación multi-tenant y desarrollé la base de la aplicación móvil en React Native y Expo." },
+        { h: "Arquitectura", p: "Backend Laravel + PostgreSQL/Redis desacoplado de la app móvil React Native y microservicios en red Docker compartida." }
+      ],
+      listTitle: "Base móvil y trabajo multi-tenant",
+      bullets: [
+        "<b>Implementación multi-tenant:</b> participación en el diseño y desarrollo del aislamiento por comercio en la plataforma.",
+        "<b>Base React Native / Expo:</b> estructura de navegación modular (Auth/PIN, Dashboard, POS, Carrito, Pagos, Recibos, Inventario, Clientes y Reportes).",
+        "<b>Integración desacoplada:</b> cliente API centralizado, manejo de estado de sesión/carrito y entorno reproducible en Docker."
+      ],
+      note: "Repositorio privado en equipo (CodeWave-Innovations/POS). Demostración técnica disponible en entrevista."
+    },
+    en: {
+      k: "CodeWave Innovations · Team product",
+      title: "Multi-tenant POS & React Native mobile foundation",
+      cols: [
+        { h: "Challenge", p: "Build a dockerized POS platform serving multiple merchants with strict tenant isolation across web and mobile terminals." },
+        { h: "My contribution", p: "Contributed across the engineering process, helped build the multi-tenant implementation, and developed the React Native / Expo mobile foundation." },
+        { h: "Architecture", p: "Decoupled Laravel + PostgreSQL/Redis API connected to the React Native mobile client over a shared Docker network." }
+      ],
+      listTitle: "Mobile foundation & multi-tenancy",
+      bullets: [
+        "<b>Multi-tenant implementation:</b> contributed to tenant isolation and merchant-scoped workflows across the platform.",
+        "<b>React Native / Expo base:</b> modular navigators and core screens (Auth/PIN, Dashboard, POS, Cart, Payment modal, Receipts, Inventory, Customers, Reports).",
+        "<b>Clean integration:</b> centralized API client, auth/cart state stores, and dockerized development workflow."
+      ],
+      note: "Private team repository (CodeWave-Innovations/POS). Architecture walkthrough available on request."
+    }
+  },
+  "m-radar": {
+    shots: [{ src: "assets/radar-mazahua.jpg", cap: "Radar Mazahua en producción (radarmazahua.com)" }],
+    layout: "one",
+    chips: ["PHP", "Laravel", "Arquitectura Modular", "Groq", "Muse", "RSS", "Docker"],
+    links: [{ label: "Visitar radarmazahua.com ↗", url: "https://radarmazahua.com/" }],
+    es: {
+      k: "Producto propio · En producción",
+      title: "Radar Mazahua · Noticias regionales automatizadas con IA",
+      cols: [
+        { h: "Problema", p: "Centralizar información pública de 13 municipios de la región Mazahua de forma clara, verificable y continua." },
+        { h: "Qué construí", p: "Monolito modular en Laravel que recopila fuentes RSS, redacta notas asistidas con Groq y automatiza la publicación con el agente Muse." },
+        { h: "Estado", p: "Plataforma pública en producción con diseño responsivo, clima regional, categorías y trazabilidad de fuentes." }
+      ],
+      listTitle: "Detalles técnicos",
+      bullets: [
+        "<b>Monolito modular con ADRs:</b> límites explícitos por módulo y decisiones de arquitectura documentadas.",
+        "<b>Pipeline editorial con Groq + Muse:</b> ingesta RSS, estructuración asistida y publicación automatizada.",
+        "<b>Experiencia de usuario:</b> modo claro/oscuro, búsqueda por municipio/categoría y datos regionales integrados."
+      ],
+      note: "Sitio público activo en radarmazahua.com (repositorio privado)."
+    },
+    en: {
+      k: "Own product · Live in production",
+      title: "Radar Mazahua · AI-assisted regional news platform",
+      cols: [
+        { h: "Problem", p: "Aggregate public regional news across 13 municipalities in a clear, structured, continuously updated portal." },
+        { h: "What I built", p: "Modular Laravel monolith ingesting RSS feeds, drafting articles with Groq, and automating publication with the Muse agent." },
+        { h: "Status", p: "Live in production with responsive layout, regional weather/market sidebar, categories, and source attribution." }
+      ],
+      listTitle: "Technical highlights",
+      bullets: [
+        "<b>Modular monolith with ADRs:</b> explicit module boundaries and documented architecture decisions.",
+        "<b>Groq + Muse editorial pipeline:</b> automated RSS ingestion, LLM-assisted drafting, and scheduled publishing.",
+        "<b>User experience:</b> theme switcher, regional/category filters, and clean public reading layout."
+      ],
+      note: "Live publicly at radarmazahua.com (private repository)."
+    }
+  },
+  "m-orbicv": {
+    shots: [{ src: "assets/orbi-cv.jpg", cap: "Orbi CV en beta (cv.orbi-space.com)" }],
+    layout: "one",
+    chips: ["PHP 8.3", "Arquitectura Hexagonal", "Groq", "WhatsApp", "Telegram", "Mercado Pago", "PostgreSQL", "Redis"],
+    links: [{ label: "Abrir cv.orbi-space.com ↗", url: "https://cv.orbi-space.com/" }],
+    es: {
+      k: "Micro-SaaS propio · En beta",
+      title: "Orbi CV · Agente conversacional para currículums ATS",
+      cols: [
+        { h: "Problema", p: "Crear y adaptar un CV competitivo para filtros ATS suele ser tedioso; muchas personas prefieren contar su experiencia por voz o chat." },
+        { h: "Qué construí", p: "Micro-SaaS con agente conversacional en Groq por WhatsApp y Telegram que recibe notas de voz/texto y vacantes para generar un CV PDF optimizado." },
+        { h: "Arquitectura", p: "Arquitectura hexagonal estricta en PHP 8.3+ con dominio 100 % desacoplado de Laravel, colas en Redis y pagos con Mercado Pago." }
+      ],
+      listTitle: "Arquitectura y flujo",
+      bullets: [
+        "<b>Hexagonal estricta:</b> capas separadas de Domain (PHP puro sin dependencias de framework), Application (UseCases, DTOs, Ports) e Infrastructure.",
+        "<b>Entrada multimodal:</b> notas de voz, texto y ofertas laborales por WhatsApp y Telegram.",
+        "<b>Monetización transaccional:</b> integración de pagos con Mercado Pago y generación inmediata de PDF ATS-friendly."
+      ],
+      note: "Actualmente en fase beta pública en cv.orbi-space.com (repositorio privado)."
+    },
+    en: {
+      k: "Own Micro-SaaS · In beta",
+      title: "Orbi CV · Conversational ATS Resume Agent",
+      cols: [
+        { h: "Problem", p: "Tailoring resumes to pass ATS filters is time-consuming; users naturally prefer explaining their background via chat or voice notes." },
+        { h: "What I built", p: "Groq-powered conversational agent over WhatsApp & Telegram accepting voice notes, text, and job postings to generate tailored ATS PDF resumes." },
+        { h: "Architecture", p: "Strict hexagonal architecture in PHP 8.3+ with a framework-free domain layer, Redis workers, and Mercado Pago integration." }
+      ],
+      listTitle: "Architecture & workflow",
+      bullets: [
+        "<b>Strict Hexagonal (Ports & Adapters):</b> pure PHP Domain layer, Application UseCases/DTOs/Ports, and replaceable Infrastructure adapters.",
+        "<b>Multimodal intake:</b> voice notes, chat messages, and target job descriptions via WhatsApp and Telegram.",
+        "<b>Transactional checkout:</b> integrated Mercado Pago payments and automated ATS-optimized PDF delivery."
+      ],
+      note: "Currently in public beta at cv.orbi-space.com (private repository)."
+    }
+  },
+  "m-aurora": {
+    shots: [{ src: "assets/cover-aurora-mobile.svg", cap: "Aurora Trading Mobile · React Native + Expo + TypeScript" }],
+    layout: "one",
+    chips: ["React Native 0.88", "Expo", "TypeScript", "FlashList", "WebView", "Biometrics", "SecureStore"],
+    es: {
+      k: "Aplicación móvil · En desarrollo",
+      title: "Aurora Trading · App móvil en React Native",
+      cols: [
+        { h: "Objetivo", p: "Llevar la experiencia de análisis de mercados, gráficos y alertas de Aurora Trading a dispositivos móviles con fluidez nativa." },
+        { h: "Mi aporte", p: "Desarrollo de la aplicación móvil en React Native, Expo y TypeScript: navegación, pantallas principales, puente de gráficos y seguridad local." },
+        { h: "Estado", p: "En desarrollo activo con pruebas unitarias/tipado estricto y verificación de exportación móvil." }
+      ],
+      listTitle: "Módulos implementados en móvil",
+      bullets: [
+        "<b>Gráficos y controles:</b> puente WebView (<code>AuroraChartWebView</code>), barra de controles, selector de mercados y modal de alertas de precio.",
+        "<b>Rendimiento y UX:</b> listas de seguimiento con <code>FlashList</code>, bottom sheets, feedback háptico y manejo de conectividad.",
+        "<b>Seguridad y cuenta:</b> acceso biométrico (<code>BiometricGate</code>), almacenamiento seguro (<code>SecureStore</code>), paper ticket y gestión de riesgo."
+      ],
+      note: "Proyecto en desarrollo en repositorio privado."
+    },
+    en: {
+      k: "Mobile App · In development",
+      title: "Aurora Trading · React Native Mobile App",
+      cols: [
+        { h: "Goal", p: "Bring Aurora Trading's market analysis, charts, and price alerts to mobile devices with smooth native performance." },
+        { h: "My contribution", p: "Developing the React Native, Expo & TypeScript mobile app: navigation, core screens, chart bridge, and local security." },
+        { h: "Status", p: "Active development with strict TypeScript checking, unit tests, and Expo export checks." }
+      ],
+      listTitle: "Mobile modules built",
+      bullets: [
+        "<b>Charts & controls:</b> <code>AuroraChartWebView</code> bridge, chart controls, market selector modal, and price alert modal.",
+        "<b>Performance & UX:</b> <code>FlashList</code> watchlists, bottom sheets, haptic feedback, and offline connectivity banners.",
+        "<b>Security & trading UI:</b> biometric gate, <code>SecureStore</code> credential storage, paper ticket, and risk management modal."
+      ],
+      note: "Active project in a private repository."
+    }
+  },
+  "m-foodball": {
+    shots: [
+      { src: "assets/foodball-site.jpg", cap: "Sitio web oficial de Foodball Go" },
+      { src: "assets/foodball-gameplay.jpg", cap: "Captura real de partido en Foodball Go (Taco Toño vs La Búrguer Bryan)" }
+    ],
+    layout: "two",
+    chips: ["Godot 4", "GDScript", "Android", "Google Play", "AI-Assisted Engineering"],
+    links: [
+      { label: "Google Play ↗", url: "https://play.google.com/store/apps/details?id=com.ferfranky.foodballgo" },
+      { label: "Sitio oficial ↗", url: "https://ferfranky.github.io/foodball-go-site/" }
+    ],
+    es: {
+      k: "Videojuego · Google Play · Activo",
+      title: "Foodball Go · Fútbol arcade con asistencia de agentes de IA",
+      cols: [
+        { h: "Concepto", p: "Videojuego arcade de fútbol 1 vs 1 con personajes de comida rápida y torneos rápidos para móvil." },
+        { h: "Proceso AI-First", p: "Desarrollado en Godot 4 apoyado por flujos con agentes de IA para iterar mecánicas, físicas, pruebas y lanzamientos." },
+        { h: "Estado actual", p: "Publicado en Google Play y recibiendo actualizaciones continuas, acompañado de su sitio web bilingüe." }
+      ],
+      listTitle: "Aspectos destacados",
+      bullets: [
+        "<b>Publicación real en Android:</b> pipeline de firmado, exportación, políticas de privacidad y actualizaciones activas en Google Play.",
+        "<b>Sitio oficial bilingüe:</b> landing ES/EN en GitHub Pages presentando personajes, mecánicas y enlace directo a tienda."
+      ],
+      note: "Publicado en Google Play · Sitio oficial en ferfranky.github.io/foodball-go-site/."
+    },
+    en: {
+      k: "Video Game · Google Play · Active",
+      title: "Foodball Go · AI-Assisted Arcade Soccer Game",
+      cols: [
+        { h: "Concept", p: "Fast-paced 1v1 arcade soccer game starring illustrated food heroes and tournament cups for Android." },
+        { h: "AI-First workflow", p: "Built in Godot 4 with AI agent workflows supporting gameplay iteration, physics tuning, QA, and releases." },
+        { h: "Current status", p: "Live on Google Play and actively receiving updates, paired with its bilingual official website." }
+      ],
+      listTitle: "Highlights",
+      bullets: [
+        "<b>Live Android release:</b> signing, release pipeline, privacy posture, and ongoing updates on Google Play.",
+        "<b>Bilingual web presence:</b> ES/EN official landing page on GitHub Pages showcasing characters and gameplay."
+      ],
+      note: "Published on Google Play · Official site at ferfranky.github.io/foodball-go-site/."
+    }
+  },
+  "m-geo": {
+    shots: [
+      { src: "assets/geotracex-feature.png", cap: "Gráfico oficial de GeoTraceX: cálculo de área y perímetro con GPS" },
+      { src: "assets/geotracex-play.jpg", cap: "Ficha real de GeoTraceX publicada en Google Play" }
+    ],
+    layout: "two",
+    chips: ["React Native", "Expo", "Android", "GPS", "Google Play"],
+    links: [{ label: "Ver en Google Play ↗", url: "https://play.google.com/store/apps/details?id=com.ferfrankydev.geotracex" }],
+    es: {
+      k: "App Android · Publicada en Google Play",
+      title: "GeoTraceX · Medición de terrenos con GPS en tiempo real",
+      cols: [
+        { h: "Necesidad", p: "Medir perímetros y estimar áreas de terrenos en campo directamente desde el teléfono sin equipo topográfico complejo." },
+        { h: "Qué construí", p: "App Android en React Native / Expo con captura de puntos GPS, algoritmos de área/perímetro y plano interactivo con zoom y desplazamiento." },
+        { h: "Distribución", p: "Publicada y disponible públicamente en Google Play bajo FerFrankyDev." }
+      ],
+      listTitle: "Funcionalidades",
+      bullets: [
+        "<b>Captura y plano en tiempo real:</b> registra puntos GPS, dibuja el polígono simplificado y lista cada coordenada.",
+        "<b>Cálculos geométricos:</b> perímetro en metros y estimación de área actualizados al instante conforme se recorre el terreno."
+      ],
+      note: "Disponible públicamente en Google Play."
+    },
+    en: {
+      k: "Android App · Published on Google Play",
+      title: "GeoTraceX · Real-time GPS Land Area & Perimeter App",
+      cols: [
+        { h: "Need", p: "Measure land perimeters and estimate parcel areas in the field straight from an Android phone without specialized gear." },
+        { h: "What I built", p: "React Native / Expo Android app with GPS waypoint capture, geometric area/perimeter algorithms, and interactive zoomable canvas." },
+        { h: "Distribution", p: "Published and publicly available on Google Play under FerFrankyDev." }
+      ],
+      listTitle: "Features",
+      bullets: [
+        "<b>Real-time capture & map:</b> records GPS points, draws the parcel polygon live, and lists coordinates per vertex.",
+        "<b>Instant geometry:</b> computes perimeter and estimated area on the fly as you walk the boundary."
+      ],
+      note: "Publicly available on Google Play."
+    }
+  },
+  "m-orbiag": {
+    shots: [{ src: "assets/cover-orbi-agents.svg", cap: "Orbi Code Agents · Pipeline de 3 etapas desacopladas" }],
+    layout: "one",
+    chips: ["Node.js", "GitHub CLI", "Groq", "OpenAI Codex", "Antigravity", "AGENTS.md"],
+    es: {
+      k: "Herramienta propia · Orquestación de agentes",
+      title: "Orbi Code Agents · CLI de ingeniería AI-First",
+      cols: [
+        { h: "Problema", p: "Evitar flujos ad-hoc donde un mismo agente interpreta, programa y se autovalida sin estándares ni rastro de pruebas." },
+        { h: "Qué construí", p: "Orquestador CLI local y agnóstico al proyecto que opera en 3 etapas desacopladas leyendo el AGENTS.md del repositorio." },
+        { h: "Garantía", p: "Entornos aislados por incidencia, artefactos JSON estructurados y evidencia guardada de cada validación (PASS / FAIL / NEEDS-HUMAN)." }
+      ],
+      listTitle: "Etapas del pipeline",
+      bullets: [
+        "<b>1. Canonizador:</b> consulta el issue vía GitHub CLI y lo transforma en <code>CanonicalIssue.json</code> con criterios verificables.",
+        "<b>2. Implementador (Codex):</b> trabaja en un entorno aislado, ejecuta pruebas y genera <code>ImplementationResult.json</code> + commit.",
+        "<b>3. Validador (Antigravity / Gemini):</b> revisa de forma independiente el diff y las pruebas para emitir veredicto con evidencia."
+      ],
+      note: "Herramienta privada utilizada en mis proyectos y flujos diarios; demostración disponible en entrevista."
+    },
+    en: {
+      k: "Own tool · AI Agent Orchestration",
+      title: "Orbi Code Agents · AI-First Engineering CLI",
+      cols: [
+        { h: "Problem", p: "Eliminate ad-hoc AI workflows where a single agent plans, codes, and self-approves without standards or verifiable test trails." },
+        { h: "What I built", p: "Project-agnostic local CLI orchestrating 3 decoupled stages driven by each repository's AGENTS.md." },
+        { h: "Guarantee", p: "Isolated environments per issue, structured JSON handoffs, and persisted validation evidence (PASS / FAIL / NEEDS-HUMAN)." }
+      ],
+      listTitle: "Pipeline stages",
+      bullets: [
+        "<b>1. Canonizer:</b> fetches the GitHub issue via CLI and produces a verifiable <code>CanonicalIssue.json</code>.",
+        "<b>2. Implementer (Codex):</b> develops in an isolated workspace, runs tests, and outputs <code>ImplementationResult.json</code> + commit.",
+        "<b>3. Independent Validator (Antigravity / Gemini):</b> audits the diff and test output to emit a verdict backed by evidence."
+      ],
+      note: "Private CLI tool used across my active projects; live demo available in interviews."
+    }
+  }
+};
+
+let currentLang = localStorage.getItem('fer_lang') || 'es';
+
+function applyLang(lang) {
+  currentLang = lang === 'en' ? 'en' : 'es';
+  localStorage.setItem('fer_lang', currentLang);
+  document.documentElement.lang = currentLang;
+  const dict = I18N[currentLang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const k = el.getAttribute('data-i18n-html');
+    if (dict[k]) el.innerHTML = dict[k];
+  });
+  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.dataset.lang === currentLang ? 'true' : 'false');
+  });
+}
+
+document.querySelectorAll('.lang-toggle button').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+});
+
+// Sticky nav border
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 12);
+}, { passive: true });
+
+// Project category filters
+const filterBtns = document.querySelectorAll('.filters button');
+const projectCards = document.querySelectorAll('.grid .card');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.f;
+    filterBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    projectCards.forEach(card => {
+      const cats = (card.dataset.cat || '').split(' ');
+      const show = f === 'all' || cats.includes(f);
+      card.classList.toggle('hide', !show);
+      if (show) card.classList.add('in');
+    });
+  });
+});
+
+// Case Study Modal
+const caseModal = document.getElementById('case-modal');
+const lbModal = document.getElementById('lb-modal');
+const lbImg = document.getElementById('lb-img');
+const lbCap = document.getElementById('lb-cap');
+
+function openLightbox(src, cap) {
+  lbImg.src = src;
+  lbImg.alt = cap || '';
+  lbCap.textContent = cap || '';
+  lbModal.showModal();
+}
+
+function openCase(id) {
+  const item = CASES[id];
+  if (!item) return;
+  const copy = item[currentLang] || item.es;
+
+  const media = document.getElementById('cm-media');
+  media.className = 'dshots ' + (item.layout || 'one');
+  media.innerHTML = item.shots.map(s => `
+    <div class="shot-wrap" data-zoom="${s.src}" data-cap="${s.cap.replace(/"/g, '&quot;')}">
+      <img src="${s.src}" alt="${s.cap.replace(/"/g, '&quot;')}">
+    </div>
+  `).join('');
+  media.querySelectorAll('.shot-wrap').forEach(w => {
+    w.addEventListener('click', () => openLightbox(w.dataset.zoom, w.dataset.cap));
+  });
+
+  document.getElementById('cm-k').textContent = copy.k;
+  document.getElementById('cm-title').textContent = copy.title;
+  document.getElementById('cm-chips').innerHTML = item.chips.map(c => `<span class="chip">${c}</span>`).join('');
+  document.getElementById('cm-cols').innerHTML = copy.cols.map(col => `
+    <div class="case-box"><h4>${col.h}</h4><p>${col.p}</p></div>
+  `).join('');
+  document.getElementById('cm-list-title').textContent = copy.listTitle;
+  document.getElementById('cm-list').innerHTML = copy.bullets.map(b => `<li>${b}</li>`).join('');
+  document.getElementById('cm-note').textContent = copy.note;
+
+  const linksEl = document.getElementById('cm-links');
+  linksEl.innerHTML = (item.links || []).map(l => `
+    <a class="btn pri" style="padding:9px 15px;font-size:13.5px" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>
+  `).join('');
+
+  caseModal.showModal();
+}
+
+document.querySelectorAll('[data-open]').forEach(btn => {
+  btn.addEventListener('click', () => openCase(btn.dataset.open));
+});
+document.getElementById('cm-close').addEventListener('click', () => caseModal.close());
+caseModal.addEventListener('click', e => { if (e.target === caseModal) caseModal.close(); });
+
+// Studio Lightbox triggers
+document.querySelectorAll('.studio .shot').forEach(fig => {
+  fig.addEventListener('click', () => openLightbox(fig.dataset.zoom, fig.dataset.cap));
+});
+document.getElementById('lb-close').addEventListener('click', () => lbModal.close());
+lbModal.addEventListener('click', e => { if (e.target === lbModal) lbModal.close(); });
+
+// Copy email button
+const copyBtn = document.getElementById('copy-email');
+copyBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText('fol9602@gmail.com');
+    copyBtn.textContent = I18N[currentLang].copied_btn;
+    setTimeout(() => { copyBtn.textContent = I18N[currentLang].copy_btn; }, 2000);
+  } catch {
+    window.location.href = 'mailto:fol9602@gmail.com';
+  }
+});
+
+// Safe scroll reveal: never leaves anchor-jumped sections hidden
+const reveals = Array.from(document.querySelectorAll('.reveal'));
+function revealVisibleOrAbove() {
+  const vh = window.innerHeight || 900;
+  reveals.forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < vh + 120) {
+      el.classList.remove('pending');
+      el.classList.add('in');
+    }
+  });
+}
+if ('IntersectionObserver' in window) {
+  reveals.forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top >= (window.innerHeight || 900)) el.classList.add('pending');
+  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.remove('pending');
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { rootMargin: '80px 0px' });
+  reveals.forEach(el => { if (el.classList.contains('pending')) io.observe(el); });
+  window.addEventListener('hashchange', () => setTimeout(revealVisibleOrAbove, 60));
+  window.addEventListener('scroll', revealVisibleOrAbove, { passive: true });
+}
+
+applyLang(currentLang);
+</script>
 </body>
 </html>
